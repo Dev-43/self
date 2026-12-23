@@ -108,6 +108,24 @@ p {
   transition: none;
 }
 
+@keyframes pf-ruler-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pf-tick-progress {
+      animation: pf-ruler-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
