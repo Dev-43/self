@@ -94,6 +94,33 @@ export function TokenPreview() {
         </span>
       </div>
 
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-lg border border-hud bg-elevated p-3.5">
+          <p className="font-mono text-xs text-muted">Newsreader (500/600/700)</p>
+          <p className="mt-1 font-heading text-lg font-semibold text-primary">
+            The Initiative
+          </p>
+        </div>
+        <div className="rounded-lg border border-hud bg-elevated p-3.5">
+          <p className="font-mono text-xs text-muted">Plus Jakarta Sans (400/500/600)</p>
+          <p className="mt-1 font-sans text-sm font-medium text-primary">
+            Agentic AI and LLM systems
+          </p>
+        </div>
+        <div className="rounded-lg border border-hud bg-elevated p-3.5">
+          <p className="font-mono text-xs text-muted">JetBrains Mono (400/500)</p>
+          <p className="mt-1 font-mono text-sm text-accent-blue tabular-nums">
+            status: verified · 146 tests
+          </p>
+        </div>
+        <div data-lore-only className="rounded-lg border border-hud bg-elevated p-3.5">
+          <p className="font-mono text-xs text-muted">Caveat (500, lore aside)</p>
+          <p className="mt-1 font-aside text-lg text-accent-gold">
+            Return by checkpoint
+          </p>
+        </div>
+      </div>
+
       <div className="mt-6 overflow-x-auto">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
