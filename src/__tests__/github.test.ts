@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { buildMeshWeeks } from "@/components/signal/ContributionMesh";
+import { isRepoCreatedRecently } from "@/components/signal/SignalBentoSection";
 import { computeContributionStreak, parse } from "@/lib/github";
 import { verifyCronBearer } from "@/lib/github-sync";
 
@@ -110,5 +112,24 @@ describe("T3.1 GitHub GraphQL pure parse() and streak calculation", () => {
     expect(verifyCronBearer("Basic secret-123", "secret-123")).toBe(false);
     expect(verifyCronBearer("Bearer wrong", "secret-123")).toBe(false);
     expect(verifyCronBearer("Bearer secret-123", "secret-123")).toBe(true);
+  });
+
+  it("builds a deterministic 52-week mesh and flags repos created < 30 days ago", () => {
+    const emptyMesh = buildMeshWeeks([], "2026-12-24T00:00:00.000Z");
+    expect(emptyMesh).toHaveLength(52);
+    expect(emptyMesh[0]).toHaveLength(7);
+
+    expect(
+      isRepoCreatedRecently(
+        "2026-12-10T00:00:00.000Z",
+        "2026-12-24T00:00:00.000Z",
+      ),
+    ).toBe(true);
+    expect(
+      isRepoCreatedRecently(
+        "2026-10-01T00:00:00.000Z",
+        "2026-12-24T00:00:00.000Z",
+      ),
+    ).toBe(false);
   });
 });
