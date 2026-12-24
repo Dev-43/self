@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { computeContributionStreak, parse } from "@/lib/github";
+import { verifyCronBearer } from "@/lib/github-sync";
 
 const FIXTURE_GRAPHQL_RESPONSE = {
   data: {
@@ -101,5 +102,13 @@ describe("T3.1 GitHub GraphQL pure parse() and streak calculation", () => {
         errors: [{ message: "Bad credentials" }],
       }),
     ).toThrow("Bad credentials");
+  });
+
+  it("enforces constant-time Bearer token authentication for /api/cron/github-sync", () => {
+    expect(verifyCronBearer(null, "secret-123")).toBe(false);
+    expect(verifyCronBearer("Bearer secret-123", "")).toBe(false);
+    expect(verifyCronBearer("Basic secret-123", "secret-123")).toBe(false);
+    expect(verifyCronBearer("Bearer wrong", "secret-123")).toBe(false);
+    expect(verifyCronBearer("Bearer secret-123", "secret-123")).toBe(true);
   });
 });
