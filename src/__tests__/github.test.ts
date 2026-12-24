@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildMeshWeeks } from "@/components/signal/ContributionMesh";
 import { isRepoCreatedRecently } from "@/components/signal/SignalBentoSection";
 import { computeContributionStreak, parse } from "@/lib/github";
+import { resolveSignalSyncNotice } from "@/lib/github-freshness";
 import { verifyCronBearer } from "@/lib/github-sync";
 
 const FIXTURE_GRAPHQL_RESPONSE = {
@@ -131,5 +132,35 @@ describe("T3.1 GitHub GraphQL pure parse() and streak calculation", () => {
         "2026-12-24T00:00:00.000Z",
       ),
     ).toBe(false);
+  });
+
+  it("returns muted synced <date> fallback label when snapshot is missing or > 7 days old", () => {
+    const now = Date.parse("2026-12-24T12:00:00.000Z");
+
+    expect(resolveSignalSyncNotice(null, now)).toBe("synced local snapshot");
+
+    // Fresh (< 7 days) and populated -> no stale notice needed
+    expect(
+      resolveSignalSyncNotice(
+        {
+          fetchedAt: "2026-12-22T03:00:00.000Z",
+          totalYear: 210,
+          contributions: [{ date: "2026-12-21", count: 4 }],
+        },
+        now,
+      ),
+    ).toBeNull();
+
+    // Older than 7 days -> muted "synced <date>"
+    expect(
+      resolveSignalSyncNotice(
+        {
+          fetchedAt: "2026-12-10T03:00:00.000Z",
+          totalYear: 210,
+          contributions: [{ date: "2026-12-09", count: 4 }],
+        },
+        now,
+      ),
+    ).toBe("synced Dec 10, 2026");
   });
 });

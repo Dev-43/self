@@ -3,12 +3,12 @@ import type { SeedProject, SeedSiteSettings } from "@/data/seed";
 import type { GithubSignalData, PublicGithubRepo } from "@/lib/content";
 import { resolveSafeUrl } from "@/lib/urls";
 import { ContributionMesh } from "./ContributionMesh";
+import { SignalSyncLabel } from "./SignalSyncLabel";
 
 interface SignalBentoSectionProps {
   signal: GithubSignalData;
   projects: SeedProject[];
   settings: SeedSiteSettings;
-  statusLabel?: string | null;
 }
 
 const THIRTY_DAYS_MS = 30 * 86_400_000;
@@ -30,7 +30,6 @@ export function SignalBentoSection({
   signal,
   projects,
   settings,
-  statusLabel,
 }: SignalBentoSectionProps) {
   const projectById = new Map(projects.map((p) => [p.id, p]));
 
@@ -100,11 +99,7 @@ export function SignalBentoSection({
           </p>
         </div>
 
-        {statusLabel ? (
-          <p className="font-mono text-xs text-muted tabular-nums">
-            {statusLabel}
-          </p>
-        ) : null}
+        <SignalSyncLabel snapshot={signal.snapshot} />
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-6 lg:grid-cols-12">
