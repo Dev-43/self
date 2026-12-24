@@ -4,27 +4,42 @@ import { ReturnByCheckpointLoop } from "@/components/hero/ReturnByCheckpointLoop
 import { InitiativeSection } from "@/components/projects/InitiativeSection";
 import { TrainingGroundsSection } from "@/components/projects/TrainingGroundsSection";
 import { SignalBentoSection } from "@/components/signal/SignalBentoSection";
+import { ArcsTimelineSection } from "@/components/story/ArcsTimelineSection";
 import { BountyBoardSection } from "@/components/story/BountyBoardSection";
 import {
   getFlagshipProjects,
   getGithubSignal,
   getPublishedHackathons,
   getPublishedProjects,
+  getPublishedTimeline,
   getSiteSettings,
 } from "@/lib/content";
 import { PUBLIC_SECTIONS } from "@/lib/sections";
 
 export default async function Home() {
-  const [settings, flagships, allProjects, githubSignal, hackathons] =
-    await Promise.all([
-      getSiteSettings(),
-      getFlagshipProjects(),
-      getPublishedProjects(),
-      getGithubSignal(),
-      getPublishedHackathons(),
-    ]);
+  const [
+    settings,
+    flagships,
+    allProjects,
+    githubSignal,
+    hackathons,
+    timelineItems,
+  ] = await Promise.all([
+    getSiteSettings(),
+    getFlagshipProjects(),
+    getPublishedProjects(),
+    getGithubSignal(),
+    getPublishedHackathons(),
+    getPublishedTimeline(),
+  ]);
 
-  const renderedIds = new Set(["hero", "projects", "signal", "hackathons"]);
+  const renderedIds = new Set([
+    "hero",
+    "projects",
+    "signal",
+    "hackathons",
+    "timeline",
+  ]);
   const placeholderSections = PUBLIC_SECTIONS.filter(
     (s) => !renderedIds.has(s.id),
   );
@@ -58,6 +73,12 @@ export default async function Home() {
       />
 
       <BountyBoardSection hackathons={hackathons} projects={allProjects} />
+
+      <ArcsTimelineSection
+        timelineItems={timelineItems}
+        projects={allProjects}
+        hackathons={hackathons}
+      />
 
       {placeholderSections.map((section) => (
         <section
