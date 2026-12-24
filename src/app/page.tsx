@@ -1,6 +1,7 @@
 import { HeroStatusWindow } from "@/components/hero/HeroStatusWindow";
 import { RecruiterTldrCard } from "@/components/hero/RecruiterTldrCard";
 import { ReturnByCheckpointLoop } from "@/components/hero/ReturnByCheckpointLoop";
+import { InitiativeSection } from "@/components/projects/InitiativeSection";
 import { getFlagshipProjects, getSiteSettings } from "@/lib/content";
 import { PUBLIC_SECTIONS } from "@/lib/sections";
 
@@ -9,7 +10,9 @@ export default async function Home() {
     getSiteSettings(),
     getFlagshipProjects(),
   ]);
-  const placeholderSections = PUBLIC_SECTIONS.filter((s) => s.id !== "hero");
+  const placeholderSections = PUBLIC_SECTIONS.filter(
+    (s) => s.id !== "hero" && s.id !== "projects",
+  );
 
   return (
     <main
@@ -28,6 +31,8 @@ export default async function Home() {
       </section>
 
       <RecruiterTldrCard settings={settings} flagships={flagships} />
+
+      <InitiativeSection flagships={flagships} />
 
       {placeholderSections.map((section) => (
         <section
