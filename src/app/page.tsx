@@ -1,10 +1,14 @@
 import { HeroStatusWindow } from "@/components/hero/HeroStatusWindow";
+import { RecruiterTldrCard } from "@/components/hero/RecruiterTldrCard";
 import { ReturnByCheckpointLoop } from "@/components/hero/ReturnByCheckpointLoop";
-import { getSiteSettings } from "@/lib/content";
+import { getFlagshipProjects, getSiteSettings } from "@/lib/content";
 import { PUBLIC_SECTIONS } from "@/lib/sections";
 
 export default async function Home() {
-  const settings = await getSiteSettings();
+  const [settings, flagships] = await Promise.all([
+    getSiteSettings(),
+    getFlagshipProjects(),
+  ]);
   const placeholderSections = PUBLIC_SECTIONS.filter((s) => s.id !== "hero");
 
   return (
@@ -22,6 +26,8 @@ export default async function Home() {
           visualSlot={<ReturnByCheckpointLoop />}
         />
       </section>
+
+      <RecruiterTldrCard settings={settings} flagships={flagships} />
 
       {placeholderSections.map((section) => (
         <section

@@ -84,7 +84,7 @@ export function ReturnByCheckpointLoop() {
                 : "text-muted"
           }`}
         >
-          {activeConfig.code} · {activeConfig.label}
+          {activeConfig.code} / {activeConfig.label.replace(" · ", ": ")}
         </span>
       </div>
 
