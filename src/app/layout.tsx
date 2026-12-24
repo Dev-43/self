@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import { THEME_INIT_SCRIPT } from "@/components/shell/PreferencesProvider";
 import { SiteShell } from "@/components/shell/SiteShell";
 import { fontVariablesClass } from "@/lib/fonts";
+import { resolveSafeUrl } from "@/lib/urls";
 import "./globals.css";
 
+const siteOrigin =
+  resolveSafeUrl(process.env.NEXT_PUBLIC_SITE_URL)?.href ??
+  "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin),
   title: "Devesh Dolas | Agent Engineer",
   description: "I build agentic AI and LLM systems end to end.",
 };
