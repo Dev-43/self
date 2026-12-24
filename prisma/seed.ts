@@ -14,21 +14,7 @@ const prisma = new PrismaClient();
 async function main() {
   await prisma.siteSettings.upsert({
     where: { id: "singleton" },
-    update: {
-      name: SEED_SITE_SETTINGS.name,
-      classLine: SEED_SITE_SETTINGS.classLine,
-      valueLine: SEED_SITE_SETTINGS.valueLine,
-      location: SEED_SITE_SETTINGS.location,
-      openTo: SEED_SITE_SETTINGS.openTo,
-      availability: SEED_SITE_SETTINGS.availability,
-      nowBuilding: SEED_SITE_SETTINGS.nowBuilding,
-      nowLearning: SEED_SITE_SETTINGS.nowLearning,
-      resumeUrl: SEED_SITE_SETTINGS.resumeUrl,
-      resumeUpdatedAt: SEED_SITE_SETTINGS.resumeUpdatedAt
-        ? new Date(SEED_SITE_SETTINGS.resumeUpdatedAt)
-        : null,
-      socials: SEED_SITE_SETTINGS.socials,
-    },
+    update: {},
     create: {
       id: "singleton",
       name: SEED_SITE_SETTINGS.name,
@@ -48,81 +34,69 @@ async function main() {
   });
 
   for (const project of SEED_PROJECTS) {
-    const payload = {
-      slug: project.slug,
-      title: project.title,
-      tier: project.tier,
-      status: project.status,
-      startDate: project.startDate,
-      endDate: project.endDate,
-      tags: project.tags,
-      summary: project.summary,
-      problem: project.problem,
-      approach: project.approach,
-      result: project.result,
-      stack: project.stack,
-      sourceUrl: project.sourceUrl,
-      liveUrl: project.liveUrl,
-      demoUrl: project.demoUrl,
-      metric: project.metric,
-      versions: project.versions ?? Prisma.DbNull,
-      trace: project.trace
-        ? (project.trace as Prisma.InputJsonValue)
-        : Prisma.DbNull,
-      dossierMd: project.dossierMd,
-      images: project.images,
-      githubRepo: project.githubRepo,
-      sortWeight: project.sortWeight,
-      published: project.published,
-    };
-
     await prisma.project.upsert({
       where: { slug: project.slug },
-      update: payload,
+      update: {},
       create: {
         id: project.id,
-        ...payload,
+        slug: project.slug,
+        title: project.title,
+        tier: project.tier,
+        status: project.status,
+        startDate: project.startDate,
+        endDate: project.endDate,
+        tags: project.tags,
+        summary: project.summary,
+        problem: project.problem,
+        approach: project.approach,
+        result: project.result,
+        stack: project.stack,
+        sourceUrl: project.sourceUrl,
+        liveUrl: project.liveUrl,
+        demoUrl: project.demoUrl,
+        metric: project.metric,
+        versions: project.versions ?? Prisma.DbNull,
+        trace: project.trace
+          ? (project.trace as Prisma.InputJsonValue)
+          : Prisma.DbNull,
+        dossierMd: project.dossierMd,
+        images: project.images,
+        githubRepo: project.githubRepo,
+        sortWeight: project.sortWeight,
+        published: project.published,
       },
     });
   }
 
   for (const hackathon of SEED_HACKATHONS) {
-    const payload = {
-      event: hackathon.event,
-      organiser: hackathon.organiser,
-      date: hackathon.date,
-      projectId: hackathon.projectId,
-      result: hackathon.result,
-      crew: hackathon.crew,
-      proofUrl: hackathon.proofUrl,
-      published: hackathon.published,
-    };
-
     await prisma.hackathon.upsert({
       where: { id: hackathon.id },
-      update: payload,
+      update: {},
       create: {
         id: hackathon.id,
-        ...payload,
+        event: hackathon.event,
+        organiser: hackathon.organiser,
+        date: hackathon.date,
+        projectId: hackathon.projectId,
+        result: hackathon.result,
+        crew: hackathon.crew,
+        proofUrl: hackathon.proofUrl,
+        published: hackathon.published,
       },
     });
   }
 
   for (const item of SEED_TIMELINE) {
-    const payload = {
-      date: item.date,
-      title: item.title,
-      kind: item.kind,
-      body: item.body,
-      published: item.published,
-    };
-
     await prisma.timelineItem.upsert({
       where: { id: item.id },
-      update: payload,
+      update: {},
       create: {
         id: item.id,
-        ...payload,
+        date: item.date,
+        title: item.title,
+        kind: item.kind,
+        body: item.body,
+        published: item.published,
       },
     });
   }
@@ -130,10 +104,7 @@ async function main() {
   for (const skill of SEED_SKILLS) {
     await prisma.skill.upsert({
       where: { name: skill.name },
-      update: {
-        group: skill.group,
-        projectIds: skill.projectIds,
-      },
+      update: {},
       create: {
         id: skill.id,
         name: skill.name,
@@ -146,12 +117,7 @@ async function main() {
   for (const writeup of SEED_WRITEUPS) {
     await prisma.writeup.upsert({
       where: { slug: writeup.slug },
-      update: {
-        title: writeup.title,
-        bodyMd: writeup.bodyMd,
-        published: writeup.published,
-        order: writeup.order,
-      },
+      update: {},
       create: {
         id: writeup.id,
         slug: writeup.slug,
