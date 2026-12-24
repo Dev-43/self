@@ -155,6 +155,34 @@ p {
   }
 }
 
+/* Pure white/black 1px image outline (make-interfaces-feel-better #11) */
+.pf-img-outline {
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
+}
+
+[data-theme="light"] .pf-img-outline {
+  outline: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Brittany-style sibling-card dim on pointer hover */
+@media (hover: hover) {
+  .pf-card-list:hover .pf-project-card:not(:hover):not(:focus-within) {
+    opacity: 0.58;
+  }
+}
+
+/* Flagship gold border beam on hover or focus-within only (hidden in Recruiter View) */
+.pf-border-beam {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.pf-project-card:hover .pf-border-beam,
+.pf-project-card:focus-within .pf-border-beam {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
