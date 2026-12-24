@@ -3,9 +3,12 @@ import { RecruiterTldrCard } from "@/components/hero/RecruiterTldrCard";
 import { ReturnByCheckpointLoop } from "@/components/hero/ReturnByCheckpointLoop";
 import { InitiativeSection } from "@/components/projects/InitiativeSection";
 import { TrainingGroundsSection } from "@/components/projects/TrainingGroundsSection";
+import { SiteFooter } from "@/components/shell/SiteFooter";
 import { SignalBentoSection } from "@/components/signal/SignalBentoSection";
 import { ArcsTimelineSection } from "@/components/story/ArcsTimelineSection";
 import { BountyBoardSection } from "@/components/story/BountyBoardSection";
+import { CurrentlyBuildingStrip } from "@/components/story/CurrentlyBuildingStrip";
+import { HowIThinkSection } from "@/components/story/HowIThinkSection";
 import { SkillsSection } from "@/components/story/SkillsSection";
 import {
   getFlagshipProjects,
@@ -13,10 +16,10 @@ import {
   getPublishedHackathons,
   getPublishedProjects,
   getPublishedTimeline,
+  getPublishedWriteups,
   getSiteSettings,
   getSkills,
 } from "@/lib/content";
-import { PUBLIC_SECTIONS } from "@/lib/sections";
 
 export default async function Home() {
   const [
@@ -27,6 +30,7 @@ export default async function Home() {
     hackathons,
     timelineItems,
     skills,
+    writeups,
   ] = await Promise.all([
     getSiteSettings(),
     getFlagshipProjects(),
@@ -35,19 +39,8 @@ export default async function Home() {
     getPublishedHackathons(),
     getPublishedTimeline(),
     getSkills(),
+    getPublishedWriteups(),
   ]);
-
-  const renderedIds = new Set([
-    "hero",
-    "projects",
-    "signal",
-    "hackathons",
-    "timeline",
-    "skills",
-  ]);
-  const placeholderSections = PUBLIC_SECTIONS.filter(
-    (s) => !renderedIds.has(s.id),
-  );
 
   return (
     <main
@@ -87,25 +80,35 @@ export default async function Home() {
 
       <SkillsSection skills={skills} projects={allProjects} />
 
-      {placeholderSections.map((section) => (
-        <section
-          key={section.id}
-          id={section.id}
-          aria-labelledby={`heading-${section.id}`}
-          className="scroll-mt-28 border-t border-hud py-[var(--section-py)]"
+      <HowIThinkSection writeups={writeups} />
+
+      <CurrentlyBuildingStrip settings={settings} />
+
+      <section
+        id="contact"
+        aria-labelledby="heading-contact"
+        className="scroll-mt-28 border-t border-hud py-[var(--section-py)]"
+      >
+        <h2
+          id="heading-contact"
+          className="font-heading text-2xl font-semibold text-primary sm:text-3xl"
         >
-          <h2
-            id={`heading-${section.id}`}
-            className="font-heading text-2xl font-semibold text-primary"
+          <span data-lore-only>Send a Message / </span>
+          <span>Contact</span>
+        </h2>
+        <p className="mt-2 font-mono text-xs text-muted">
+          Terminal contact form lands in Phase 6 — reach out directly at{" "}
+          <a
+            href={`mailto:${settings.socials.email}`}
+            className="text-primary underline decoration-accent-gold underline-offset-4"
           >
-            <span data-lore-only>{section.themedLabel} / </span>
-            <span>{section.plainLabel}</span>
-          </h2>
-          <p className="mt-2 font-mono text-xs text-muted">
-            Section anchor ready — content lands in Phases 4–6.
-          </p>
-        </section>
-      ))}
+            {settings.socials.email}
+          </a>
+          .
+        </p>
+      </section>
+
+      <SiteFooter settings={settings} />
     </main>
   );
 }
