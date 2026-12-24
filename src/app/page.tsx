@@ -6,6 +6,7 @@ import { TrainingGroundsSection } from "@/components/projects/TrainingGroundsSec
 import { SignalBentoSection } from "@/components/signal/SignalBentoSection";
 import { ArcsTimelineSection } from "@/components/story/ArcsTimelineSection";
 import { BountyBoardSection } from "@/components/story/BountyBoardSection";
+import { SkillsSection } from "@/components/story/SkillsSection";
 import {
   getFlagshipProjects,
   getGithubSignal,
@@ -13,6 +14,7 @@ import {
   getPublishedProjects,
   getPublishedTimeline,
   getSiteSettings,
+  getSkills,
 } from "@/lib/content";
 import { PUBLIC_SECTIONS } from "@/lib/sections";
 
@@ -24,6 +26,7 @@ export default async function Home() {
     githubSignal,
     hackathons,
     timelineItems,
+    skills,
   ] = await Promise.all([
     getSiteSettings(),
     getFlagshipProjects(),
@@ -31,6 +34,7 @@ export default async function Home() {
     getGithubSignal(),
     getPublishedHackathons(),
     getPublishedTimeline(),
+    getSkills(),
   ]);
 
   const renderedIds = new Set([
@@ -39,6 +43,7 @@ export default async function Home() {
     "signal",
     "hackathons",
     "timeline",
+    "skills",
   ]);
   const placeholderSections = PUBLIC_SECTIONS.filter(
     (s) => !renderedIds.has(s.id),
@@ -79,6 +84,8 @@ export default async function Home() {
         projects={allProjects}
         hackathons={hackathons}
       />
+
+      <SkillsSection skills={skills} projects={allProjects} />
 
       {placeholderSections.map((section) => (
         <section
