@@ -2,13 +2,19 @@ import { HeroStatusWindow } from "@/components/hero/HeroStatusWindow";
 import { RecruiterTldrCard } from "@/components/hero/RecruiterTldrCard";
 import { ReturnByCheckpointLoop } from "@/components/hero/ReturnByCheckpointLoop";
 import { InitiativeSection } from "@/components/projects/InitiativeSection";
-import { getFlagshipProjects, getSiteSettings } from "@/lib/content";
+import { TrainingGroundsSection } from "@/components/projects/TrainingGroundsSection";
+import {
+  getFlagshipProjects,
+  getPublishedProjects,
+  getSiteSettings,
+} from "@/lib/content";
 import { PUBLIC_SECTIONS } from "@/lib/sections";
 
 export default async function Home() {
-  const [settings, flagships] = await Promise.all([
+  const [settings, flagships, allProjects] = await Promise.all([
     getSiteSettings(),
     getFlagshipProjects(),
+    getPublishedProjects(),
   ]);
   const placeholderSections = PUBLIC_SECTIONS.filter(
     (s) => s.id !== "hero" && s.id !== "projects",
@@ -34,6 +40,8 @@ export default async function Home() {
 
       <InitiativeSection flagships={flagships} />
 
+      <TrainingGroundsSection projects={allProjects} />
+
       {placeholderSections.map((section) => (
         <section
           key={section.id}
@@ -49,7 +57,7 @@ export default async function Home() {
             <span>{section.plainLabel}</span>
           </h2>
           <p className="mt-2 font-mono text-xs text-muted">
-            Section anchor ready — content lands in Phases 2–6.
+            Section anchor ready — content lands in Phases 3–6.
           </p>
         </section>
       ))}
