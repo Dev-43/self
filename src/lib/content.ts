@@ -106,13 +106,19 @@ export type CacheWrapper = <TArgs extends unknown[], TResult>(
 ) => (...args: TArgs) => Promise<TResult>;
 
 const defaultCacheWrapper: CacheWrapper = (cb, keyParts, options) => {
-  return (...args) => {
+  const cached = unstable_cache(cb, keyParts, options);
+  return async (...args) => {
     try {
-      const cached = unstable_cache(cb, keyParts, options);
-      return cached(...args);
-    } catch {
+      return await cached(...args);
+    } catch (error) {
       // Fallback when executed outside Next.js incrementalCache context (e.g. CLI/Vitest)
-      return cb(...args);
+      if (
+        error instanceof Error &&
+        error.message.includes("incrementalCache")
+      ) {
+        return cb(...args);
+      }
+      throw error;
     }
   };
 };
@@ -262,7 +268,10 @@ export function createContentService(
       const row = await client.siteSettings.findUnique({
         where: { id: "singleton" },
       });
-      return row ? mapSiteSettings(row) : SEED_SITE_SETTINGS;
+      if (!row) {
+        throw new Error("SiteSettings singleton not seeded");
+      }
+      return mapSiteSettings(row);
     },
     ["content:site-settings"],
     { tags: [CACHE_TAGS.settings], revalidate: DEFAULT_REVALIDATE_SECONDS },
@@ -274,6 +283,9 @@ export function createContentService(
         where: { published: true },
         orderBy: [{ sortWeight: "desc" }, { title: "asc" }],
       });
+      if (rows.length === 0) {
+        throw new Error("Projects table not seeded");
+      }
       return rows.map(mapProject);
     },
     ["content:published-projects"],
@@ -296,6 +308,9 @@ export function createContentService(
       const rows = await client.hackathon.findMany({
         where: { published: true },
       });
+      if (rows.length === 0) {
+        throw new Error("Hackathons table not seeded");
+      }
       return rows.map(mapHackathon);
     },
     ["content:published-hackathons"],
@@ -307,6 +322,9 @@ export function createContentService(
       const rows = await client.timelineItem.findMany({
         where: { published: true },
       });
+      if (rows.length === 0) {
+        throw new Error("Timeline table not seeded");
+      }
       return rows.map(mapTimelineItem);
     },
     ["content:published-timeline"],
@@ -316,6 +334,9 @@ export function createContentService(
   const fetchSkills = cacheWrap(
     async (): Promise<SeedSkill[]> => {
       const rows = await client.skill.findMany();
+      if (rows.length === 0) {
+        throw new Error("Skills table not seeded");
+      }
       return rows.map(mapSkill);
     },
     ["content:skills"],

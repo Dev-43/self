@@ -132,4 +132,29 @@ describe("T0.6 content data access layer & seed fallback", () => {
     expect(settings.resumeUpdatedAt).toBe("2026-12-24T00:00:00.000Z");
     expect(mockDb.siteSettings.findUnique).toHaveBeenCalledOnce();
   });
+
+  it("falls back to seed arrays without caching empty state when tables are unseeded", async () => {
+    const passthroughCache: CacheWrapper = (cb) => cb;
+    const unseededDb: ContentDbClient = {
+      siteSettings: { findUnique: () => Promise.resolve(null) },
+      project: {
+        findMany: () => Promise.resolve([]),
+        findFirst: () => Promise.resolve(null),
+      },
+      hackathon: { findMany: () => Promise.resolve([]) },
+      timelineItem: { findMany: () => Promise.resolve([]) },
+      skill: { findMany: () => Promise.resolve([]) },
+      writeup: { findMany: () => Promise.resolve([]) },
+      githubSnapshot: { findUnique: () => Promise.resolve(null) },
+      githubRepo: { findMany: () => Promise.resolve([]) },
+    };
+
+    const service = createContentService(unseededDb, passthroughCache);
+
+    expect(await service.getSiteSettings()).toEqual(SEED_SITE_SETTINGS);
+    expect((await service.getPublishedProjects()).length).toBeGreaterThan(0);
+    expect((await service.getPublishedHackathons()).length).toBeGreaterThan(0);
+    expect((await service.getPublishedTimeline()).length).toBeGreaterThan(0);
+    expect((await service.getSkills()).length).toBeGreaterThan(0);
+  });
 });
