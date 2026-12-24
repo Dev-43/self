@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildWebLineGeometry } from "@/components/projects/InitiativeWebLines";
-import { STATUS_META } from "@/components/projects/StatusBadge";
 import type { SeedProjectStatus } from "@/data/seed";
+import { STATUS_META } from "@/lib/project-status";
 import { resolveSafeUrl } from "@/lib/urls";
 
 const ALL_STATUSES: readonly SeedProjectStatus[] = [

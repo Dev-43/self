@@ -10,8 +10,8 @@ import {
   type ProjectCategoryTab,
   type ProjectSortMode,
 } from "@/lib/filter";
+import { STATUS_META } from "@/lib/project-status";
 import { ProjectCard } from "./ProjectCard";
-import { STATUS_META } from "./StatusBadge";
 
 interface TrainingGroundsSectionProps {
   projects: SeedProject[];
