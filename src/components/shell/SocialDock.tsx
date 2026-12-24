@@ -5,7 +5,7 @@ export function SocialDock() {
   return (
     <aside
       aria-label="Social and contact links"
-      className="fixed bottom-4 left-1/2 z-30 -translate-x-1/2 md:bottom-6 md:left-auto md:right-6 md:translate-x-0"
+      className="flex justify-center pb-8 pt-2 md:fixed md:bottom-6 md:right-6 md:z-30 md:block md:p-0"
     >
       <ul className="flex items-center gap-1 rounded-2xl border border-hud bg-surface/90 p-1.5 shadow-lg shadow-black/20 backdrop-blur-md md:flex-col">
         <li>

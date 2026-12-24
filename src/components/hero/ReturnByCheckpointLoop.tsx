@@ -70,8 +70,8 @@ export function ReturnByCheckpointLoop() {
       ref={containerRef}
       className="rounded-xl border border-hud bg-canvas/75 p-4"
     >
-      <div className="mb-2 flex items-center justify-between gap-2 border-b border-hud pb-2.5 font-mono text-xs">
-        <span className="text-primary">
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-hud pb-2.5 font-mono text-xs">
+        <span className="shrink-0 text-primary">
           <span data-lore-only>Return by Checkpoint</span>
           <span data-recruiter-only>Agent Verification Loop</span>
         </span>

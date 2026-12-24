@@ -14,7 +14,7 @@ export default async function Home() {
   return (
     <main
       id="main-content"
-      className="mx-auto w-full max-w-[var(--container-max)] px-4 pb-28 pt-24 sm:px-6 lg:px-8 xl:pl-40"
+      className="mx-auto w-full max-w-[var(--container-max)] px-4 pb-12 pt-24 sm:px-6 md:pb-20 lg:px-8 xl:pl-40"
     >
       <section
         id="hero"
