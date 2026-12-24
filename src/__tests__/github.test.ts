@@ -1,0 +1,105 @@
+import { describe, expect, it } from "vitest";
+import { computeContributionStreak, parse } from "@/lib/github";
+
+const FIXTURE_GRAPHQL_RESPONSE = {
+  data: {
+    user: {
+      contributionsCollection: {
+        contributionCalendar: {
+          totalContributions: 412,
+          weeks: [
+            {
+              contributionDays: [
+                { date: "2026-12-20", contributionCount: 0 },
+                { date: "2026-12-21", contributionCount: 3 },
+                { date: "2026-12-22", contributionCount: 5 },
+              ],
+            },
+            {
+              contributionDays: [
+                { date: "2026-12-23", contributionCount: 2 },
+                { date: "2026-12-24", contributionCount: 0 },
+              ],
+            },
+          ],
+        },
+      },
+      repositories: {
+        nodes: [
+          {
+            id: "R_kgDONexus",
+            name: "Nexus_",
+            description: "9-node LangGraph adaptive learning platform",
+            stargazerCount: 7,
+            pushedAt: "2026-12-23T18:10:00Z",
+            createdAt: "2026-10-01T10:00:00Z",
+            url: "https://github.com/Dev-43/Nexus_",
+            primaryLanguage: { name: "Python" },
+          },
+          {
+            id: "R_kgDOForge",
+            name: "forgetrail",
+            description: null,
+            stargazerCount: 3,
+            pushedAt: "2026-12-19T12:00:00Z",
+            createdAt: "2026-12-10T09:00:00Z",
+            url: "https://github.com/Dev-43/forgetrail",
+            primaryLanguage: null,
+          },
+          {
+            id: "R_kgDOBadUrl",
+            name: "evil",
+            description: "should be dropped",
+            stargazerCount: 0,
+            pushedAt: "2026-12-19T12:00:00Z",
+            createdAt: "2026-12-10T09:00:00Z",
+            url: "javascript:alert(1)",
+            primaryLanguage: null,
+          },
+        ],
+      },
+    },
+  },
+};
+
+describe("T3.1 GitHub GraphQL pure parse() and streak calculation", () => {
+  it("parses calendar days, active streak, and public repositories from fixture JSON", () => {
+    const result = parse(FIXTURE_GRAPHQL_RESPONSE);
+
+    expect(result.totalYear).toBe(412);
+    expect(result.contributions).toHaveLength(5);
+    // Dec 24 is 0 so far today, Dec 21..23 are > 0 => 3-day active streak
+    expect(result.streak).toBe(3);
+
+    expect(result.repos).toHaveLength(2);
+    expect(result.repos[0]).toEqual({
+      id: "R_kgDONexus",
+      name: "Nexus_",
+      description: "9-node LangGraph adaptive learning platform",
+      language: "Python",
+      stars: 7,
+      pushedAt: "2026-12-23T18:10:00.000Z",
+      createdAt: "2026-12-01T10:00:00.000Z".replace("-12-", "-10-"),
+      url: "https://github.com/Dev-43/Nexus_",
+    });
+    expect(result.repos[1].language).toBeNull();
+  });
+
+  it("resets streak to 0 when both today and yesterday have 0 contributions", () => {
+    expect(
+      computeContributionStreak([
+        { date: "2026-12-21", count: 4 },
+        { date: "2026-12-22", count: 0 },
+        { date: "2026-12-23", count: 0 },
+      ]),
+    ).toBe(0);
+  });
+
+  it("throws descriptive error when GraphQL payload contains errors", () => {
+    expect(() =>
+      parse({
+        errors: [{ message: "Bad credentials" }],
+      }),
+    ).toThrow("Bad credentials");
+  });
+});
