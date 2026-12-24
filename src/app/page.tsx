@@ -1,4 +1,4 @@
-import { TokenPreview } from "@/components/shell/TokenPreview";
+import { HeroStatusWindow } from "@/components/hero/HeroStatusWindow";
 import { getSiteSettings } from "@/lib/content";
 import { PUBLIC_SECTIONS } from "@/lib/sections";
 
@@ -9,22 +9,14 @@ export default async function Home() {
   return (
     <main
       id="main-content"
-      className="mx-auto w-full max-w-[var(--container-max)] px-4 pb-28 pt-28 sm:px-6 lg:px-8 xl:pl-40"
+      className="mx-auto w-full max-w-[var(--container-max)] px-4 pb-28 pt-24 sm:px-6 lg:px-8 xl:pl-40"
     >
-      <section id="hero" className="scroll-mt-28 pb-[var(--section-py)]">
-        <header className="mb-8">
-          <p className="font-mono text-xs text-muted">
-            <span data-lore-only>Status Window / </span>
-            <span>Hero</span>
-          </p>
-          <h1 className="mt-2 font-heading text-3xl font-semibold text-primary sm:text-5xl">
-            {settings.name}
-          </h1>
-          <p className="mt-3 max-w-xl text-base text-muted sm:text-lg">
-            {settings.valueLine}
-          </p>
-        </header>
-        <TokenPreview />
+      <section
+        id="hero"
+        aria-label="Hero"
+        className="scroll-mt-28 pb-[var(--section-py)]"
+      >
+        <HeroStatusWindow settings={settings} />
       </section>
 
       {placeholderSections.map((section) => (
