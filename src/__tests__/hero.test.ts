@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { formatIstTime } from "@/components/hero/IstClock";
+import { deriveTopStack } from "@/components/hero/RecruiterTldrCard";
+import { SEED_PROJECTS } from "@/data/seed";
 import { resolveResumeHref } from "@/lib/resume";
 
 describe("T1.1 hero helpers", () => {
@@ -36,5 +38,15 @@ describe("T1.1 hero helpers", () => {
       isExternal: true,
       isPlaceholder: false,
     });
+  });
+
+  it("derives deduplicated top stack ordered by frequency across flagships", () => {
+    const flagships = SEED_PROJECTS.filter(
+      (p) => p.published && p.tier === "flagship",
+    );
+    const top = deriveTopStack(flagships, 6);
+    expect(top.length).toBe(6);
+    expect(new Set(top).size).toBe(6);
+    expect(top).toContain("TypeScript");
   });
 });
