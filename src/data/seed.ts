@@ -169,7 +169,28 @@ export const SEED_PROJECTS: SeedProject[] = [
     demoUrl: null,
     metric: "9-node StateGraph · 40 RPM limiter · 146 automated tests",
     versions: null,
-    trace: null,
+    trace: [
+      {
+        step: "plan",
+        detail: "Adaptive assessment initializes learner state in the 9-node LangGraph StateGraph.",
+      },
+      {
+        step: "tool",
+        detail: "Primary LLM request routed to NVIDIA NIM within the 40 RPM sliding-window limiter.",
+      },
+      {
+        step: "fail",
+        detail: "Upstream LLM error or Pydantic structured-output validation failure detected.",
+      },
+      {
+        step: "rewind",
+        detail: "StateGraph rewinds to node checkpoint and fails over to Gemini / deterministic fallback.",
+      },
+      {
+        step: "verified",
+        detail: "Pydantic-validated roadmap streamed over SSE without crashing client state.",
+      },
+    ],
     dossierMd: null,
     images: [],
     githubRepo: "Dev-43/Nexus_",
@@ -206,7 +227,28 @@ export const SEED_PROJECTS: SeedProject[] = [
     demoUrl: null,
     metric: "Stop < 100 ms · 12,000-token budget · 73 tests",
     versions: null,
-    trace: null,
+    trace: [
+      {
+        step: "plan",
+        detail: "Run state machine enforces 12,000-token context budget via local MCP Streamable HTTP server.",
+      },
+      {
+        step: "tool",
+        detail: "Agent proposes workspace edit through path-guard sandbox and atomic per-file edit queue.",
+      },
+      {
+        step: "fail",
+        detail: "Developer rejects diff or triggers Stop (< 100 ms cancellation).",
+      },
+      {
+        step: "rewind",
+        detail: "Byte-for-byte undo store restores prior file contents with zero partial writes.",
+      },
+      {
+        step: "verified",
+        detail: "Approved diff applied cleanly in VS Code native diff editor.",
+      },
+    ],
     dossierMd: null,
     images: [],
     githubRepo: "Dev-43/forgetrail",
