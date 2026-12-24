@@ -19,19 +19,28 @@ export function useActiveSection(enabled = true): string {
       return;
     }
 
+    const intersecting = new Set<string>();
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            intersecting.add(entry.target.id);
+          } else {
+            intersecting.delete(entry.target.id);
+          }
+        }
 
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
+        const firstActive = PUBLIC_SECTIONS.find((s) =>
+          intersecting.has(s.id),
+        );
+        if (firstActive) {
+          setActiveId(firstActive.id);
         }
       },
       {
-        rootMargin: "-25% 0px -60% 0px",
-        threshold: [0, 0.25],
+        rootMargin: "-20% 0px -55% 0px",
+        threshold: [0, 0.2],
       },
     );
 
