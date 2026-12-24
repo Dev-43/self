@@ -87,7 +87,7 @@ export function RecruiterTldrCard({
                   className="rounded-lg border border-hud bg-surface p-3"
                 >
                   <Link
-                    href="#projects"
+                    href={`/projects/${project.slug}`}
                     className="text-sm font-medium text-primary underline decoration-accent-blue underline-offset-4 hover:text-accent-blue"
                   >
                     {project.title.split(":")[0]}
