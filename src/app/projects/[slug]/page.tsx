@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AgentTraceReplay } from "@/components/projects/AgentTraceReplay";
 import { MermaidDiagram } from "@/components/projects/MermaidDiagram";
 import { SafeMarkdown } from "@/components/projects/SafeMarkdown";
 import { StatusBadge } from "@/components/projects/StatusBadge";
+import { SEED_PROJECTS } from "@/data/seed";
+import { parseAgentTrace } from "@/lib/agent-trace";
 import { getProjectBySlug, getPublishedProjects } from "@/lib/content";
 import { DEFAULT_PROJECT_MERMAID } from "@/lib/markdown-safety";
 import { resolveSafeUrl } from "@/lib/urls";
@@ -51,6 +54,9 @@ export default async function ProjectDossierPage({ params }: DossierPageProps) {
   const versionEntries = project.versions
     ? Object.entries(project.versions)
     : [];
+  const seedTrace = SEED_PROJECTS.find((p) => p.slug === project.slug)?.trace;
+  const traceSteps =
+    parseAgentTrace(project.trace) ?? parseAgentTrace(seedTrace);
 
   return (
     <main
@@ -175,6 +181,12 @@ export default async function ProjectDossierPage({ params }: DossierPageProps) {
               </p>
             )}
           </div>
+
+          {traceSteps ? (
+            <div className="mt-5">
+              <AgentTraceReplay steps={traceSteps} />
+            </div>
+          ) : null}
         </section>
 
         {/* 5. Suit upgrades */}
