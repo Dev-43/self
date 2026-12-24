@@ -1,4 +1,5 @@
 import { HeroStatusWindow } from "@/components/hero/HeroStatusWindow";
+import { ReturnByCheckpointLoop } from "@/components/hero/ReturnByCheckpointLoop";
 import { getSiteSettings } from "@/lib/content";
 import { PUBLIC_SECTIONS } from "@/lib/sections";
 
@@ -16,7 +17,10 @@ export default async function Home() {
         aria-label="Hero"
         className="scroll-mt-28 pb-[var(--section-py)]"
       >
-        <HeroStatusWindow settings={settings} />
+        <HeroStatusWindow
+          settings={settings}
+          visualSlot={<ReturnByCheckpointLoop />}
+        />
       </section>
 
       {placeholderSections.map((section) => (
