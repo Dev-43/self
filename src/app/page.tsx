@@ -1,7 +1,9 @@
 import { TokenPreview } from "@/components/shell/TokenPreview";
+import { getSiteSettings } from "@/lib/content";
 import { PUBLIC_SECTIONS } from "@/lib/sections";
 
-export default function Home() {
+export default async function Home() {
+  const settings = await getSiteSettings();
   const placeholderSections = PUBLIC_SECTIONS.filter((s) => s.id !== "hero");
 
   return (
@@ -16,10 +18,10 @@ export default function Home() {
             <span>Hero</span>
           </p>
           <h1 className="mt-2 font-heading text-3xl font-semibold text-primary sm:text-5xl">
-            Devesh Dolas
+            {settings.name}
           </h1>
           <p className="mt-3 max-w-xl text-base text-muted sm:text-lg">
-            I build agentic AI and LLM systems end to end.
+            {settings.valueLine}
           </p>
         </header>
         <TokenPreview />
