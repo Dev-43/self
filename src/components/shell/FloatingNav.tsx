@@ -116,11 +116,7 @@ export function FloatingNav({ activeSection }: FloatingNavProps) {
             type="button"
             aria-pressed={isRecruiterView}
             onClick={toggleView}
-            className={`inline-flex min-h-10 items-center rounded-[10px] border px-3 font-mono text-xs font-medium transition-colors active:scale-[0.96] ${
-              isRecruiterView
-                ? "border-accent-gold bg-accent-gold text-accent-gold-fg"
-                : "border-hud bg-elevated/60 text-muted hover:text-primary"
-            }`}
+            className="pf-recruiter-btn inline-flex min-h-10 items-center rounded-[10px] border px-3 font-mono text-xs font-medium transition-colors active:scale-[0.96]"
           >
             Recruiter
           </button>
@@ -130,41 +126,37 @@ export function FloatingNav({ activeSection }: FloatingNavProps) {
             aria-label={
               theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
             }
-            aria-pressed={theme === "light"}
             onClick={toggleTheme}
             className="flex h-10 w-10 items-center justify-center rounded-[10px] text-muted transition-colors hover:bg-elevated hover:text-primary active:scale-[0.96]"
           >
-            {theme === "dark" ? (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 20 20"
-                className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-              >
-                <circle cx="10" cy="10" r="3.5" />
-                <path
-                  d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"
-                  strokeLinecap="round"
-                />
-              </svg>
-            ) : (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 20 20"
-                className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-              >
-                <path
-                  d="M15.5 12.8A6.5 6.5 0 0 1 7.2 4.5a6.5 6.5 0 1 0 8.3 8.3Z"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            )}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              className="pf-icon-sun h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <circle cx="10" cy="10" r="3.5" />
+              <path
+                d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"
+                strokeLinecap="round"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              className="pf-icon-moon h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <path
+                d="M15.5 12.8A6.5 6.5 0 0 1 7.2 4.5a6.5 6.5 0 1 0 8.3 8.3Z"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </button>
         </nav>
 

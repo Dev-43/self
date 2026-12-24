@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 export type ThemeMode = "dark" | "light";
 export type ViewMode = "lore" | "recruiter";
@@ -8,6 +8,8 @@ export type ViewMode = "lore" | "recruiter";
 export const THEME_STORAGE_KEY = "pf-theme";
 export const VIEW_STORAGE_KEY = "pf-view";
 const PREFS_EVENT = "pf-preferences-change";
+
+let clientHydrated = false;
 
 /**
  * Synchronous before-paint initializer injected into <head>.
@@ -27,19 +29,34 @@ function subscribe(onStoreChange: () => void): () => void {
   };
 }
 
-function getThemeSnapshot(): ThemeMode {
+function readDomTheme(): ThemeMode {
   if (typeof document === "undefined") return "dark";
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
-function getViewSnapshot(): ViewMode {
+function readDomView(): ViewMode {
   if (typeof document === "undefined") return "lore";
   return document.documentElement.dataset.view === "recruiter"
     ? "recruiter"
     : "lore";
 }
 
+function getThemeSnapshot(): ThemeMode {
+  return clientHydrated ? readDomTheme() : "dark";
+}
+
+function getViewSnapshot(): ViewMode {
+  return clientHydrated ? readDomView() : "lore";
+}
+
 export function usePreferences() {
+  useEffect(() => {
+    if (!clientHydrated) {
+      clientHydrated = true;
+      window.dispatchEvent(new Event(PREFS_EVENT));
+    }
+  }, []);
+
   const theme = useSyncExternalStore<ThemeMode>(
     subscribe,
     getThemeSnapshot,
@@ -53,6 +70,7 @@ export function usePreferences() {
 
   const setTheme = useCallback((next: ThemeMode) => {
     const safe: ThemeMode = next === "light" ? "light" : "dark";
+    clientHydrated = true;
     document.documentElement.dataset.theme = safe;
     try {
       localStorage.setItem(THEME_STORAGE_KEY, safe);
@@ -63,11 +81,12 @@ export function usePreferences() {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme(getThemeSnapshot() === "dark" ? "light" : "dark");
+    setTheme(readDomTheme() === "dark" ? "light" : "dark");
   }, [setTheme]);
 
   const setView = useCallback((next: ViewMode) => {
     const safe: ViewMode = next === "recruiter" ? "recruiter" : "lore";
+    clientHydrated = true;
     document.documentElement.dataset.view = safe;
     try {
       localStorage.setItem(VIEW_STORAGE_KEY, safe);
@@ -78,7 +97,7 @@ export function usePreferences() {
   }, []);
 
   const toggleView = useCallback(() => {
-    setView(getViewSnapshot() === "recruiter" ? "lore" : "recruiter");
+    setView(readDomView() === "recruiter" ? "lore" : "recruiter");
   }, [setView]);
 
   return {

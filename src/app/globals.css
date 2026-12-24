@@ -55,6 +55,35 @@
   display: inline;
 }
 
+/* Zero-mismatch before-paint nav toggle styling driven directly from <html> dataset */
+.pf-recruiter-btn {
+  border-color: var(--border-hud);
+  background-color: color-mix(in srgb, var(--bg-elevated) 60%, transparent);
+  color: var(--text-muted);
+}
+
+.pf-recruiter-btn:hover {
+  color: var(--text-primary);
+}
+
+[data-view="recruiter"] .pf-recruiter-btn {
+  border-color: var(--accent-gold);
+  background-color: var(--accent-gold);
+  color: var(--accent-gold-fg);
+}
+
+.pf-icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .pf-icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .pf-icon-moon {
+  display: block;
+}
+
 @theme inline {
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
