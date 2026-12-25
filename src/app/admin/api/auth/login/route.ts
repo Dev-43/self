@@ -50,21 +50,29 @@ const loginSchema = z.discriminatedUnion("method", [
 ]);
 
 async function recordFailure(adminId: string) {
-  const updated = await db.adminUser.update({
-    where: { id: adminId },
-    data: { failedAttempts: { increment: 1 } },
-    select: { failedAttempts: true, lockedUntil: true },
-  });
+  const now = new Date();
+  const lockExpiresAt = new Date(now.getTime() + LOGIN_WINDOW_MS);
 
-  if (
-    updated.failedAttempts >= LOGIN_MAX_ATTEMPTS &&
-    !isAccountLocked(updated.lockedUntil)
-  ) {
-    await db.adminUser.update({
-      where: { id: adminId },
-      data: { lockedUntil: new Date(Date.now() + LOGIN_WINDOW_MS) },
-    });
-  }
+  await db.$executeRaw`
+    UPDATE "AdminUser"
+    SET
+      "failedAttempts" = CASE
+        WHEN "lockedUntil" IS NOT NULL AND "lockedUntil" <= ${now} THEN 1
+        ELSE "failedAttempts" + 1
+      END,
+      "lockedUntil" = CASE
+        WHEN "lockedUntil" IS NOT NULL AND "lockedUntil" > ${now} THEN "lockedUntil"
+        WHEN (
+          CASE
+            WHEN "lockedUntil" IS NOT NULL AND "lockedUntil" <= ${now} THEN 1
+            ELSE "failedAttempts" + 1
+          END
+        ) >= ${LOGIN_MAX_ATTEMPTS} THEN ${lockExpiresAt}
+        ELSE NULL
+      END,
+      "updatedAt" = ${now}
+    WHERE "id" = ${adminId}
+  `;
 }
 
 export async function POST(request: Request) {

@@ -9,20 +9,3 @@ export function isAccountLocked(
 ): boolean {
   return Boolean(lockedUntil && lockedUntil.getTime() > nowMs);
 }
-
-export function computeNextFailureState(
-  currentFailedAttempts: number,
-  nowMs = Date.now(),
-): { failedAttempts: number; lockedUntil: Date | null } {
-  const next = currentFailedAttempts + 1;
-  if (next >= LOGIN_MAX_ATTEMPTS) {
-    return {
-      failedAttempts: next,
-      lockedUntil: new Date(nowMs + LOGIN_WINDOW_MS),
-    };
-  }
-  return {
-    failedAttempts: next,
-    lockedUntil: null,
-  };
-}

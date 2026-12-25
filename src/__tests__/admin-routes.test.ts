@@ -144,9 +144,8 @@ describe("Admin auth, setup, and upload HTTP route handlers", () => {
     const updateManySpy = vi
       .spyOn(db.adminUser, "updateMany")
       .mockResolvedValueOnce({ count: 1 });
-    const updateSpy = vi
-      .spyOn(db.adminUser, "update")
-      .mockResolvedValue({ ...baseAdmin, failedAttempts: 1 });
+    const executeRawSpy = vi.spyOn(db, "$executeRaw").mockResolvedValue(1);
+    vi.spyOn(db.adminUser, "update").mockResolvedValue(baseAdmin);
 
     const validTotpRes = await loginPost(
       sameOriginJsonRequest("http://localhost:3000/admin/api/auth/login", {
@@ -169,7 +168,7 @@ describe("Admin auth, setup, and upload HTTP route handlers", () => {
       }),
     );
     expect(replayTotpRes.status).toBe(401);
-    expect(updateSpy).toHaveBeenCalled();
+    expect(executeRawSpy).toHaveBeenCalled();
 
     // 4. Concurrent backup-code replay blocked by consumeOneTimeValue primary-key rejection
     findFirstSpy.mockResolvedValue(baseAdmin);
