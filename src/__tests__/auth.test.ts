@@ -9,6 +9,11 @@ import {
   decryptSecret,
   encryptSecret,
 } from "@/lib/auth/crypto";
+import {
+  computeNextFailureState,
+  isAccountLocked,
+  LOGIN_MAX_ATTEMPTS,
+} from "@/lib/auth/lockout";
 import { verifySameOrigin } from "@/lib/auth/origin";
 import {
   signChallengeToken,
@@ -155,5 +160,18 @@ describe("T5.1 hardened admin auth primitives", () => {
       origin: "https://evil.example",
     });
     expect(verifySameOrigin(csrfHeaders)).toBe(false);
+  });
+
+  it("locks account for 15 minutes upon reaching 5 failed login attempts", () => {
+    const now = 1_800_000_000_000;
+    const fourth = computeNextFailureState(LOGIN_MAX_ATTEMPTS - 2, now);
+    expect(fourth.failedAttempts).toBe(4);
+    expect(fourth.lockedUntil).toBeNull();
+
+    const fifth = computeNextFailureState(LOGIN_MAX_ATTEMPTS - 1, now);
+    expect(fifth.failedAttempts).toBe(5);
+    expect(fifth.lockedUntil).not.toBeNull();
+    expect(isAccountLocked(fifth.lockedUntil, now + 1000)).toBe(true);
+    expect(isAccountLocked(fifth.lockedUntil, now + 16 * 60_000)).toBe(false);
   });
 });
