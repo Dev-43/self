@@ -43,32 +43,36 @@ export async function persistGithubSignal(
 ): Promise<GithubSyncResult> {
   const now = new Date();
 
-  for (const repo of signal.repos) {
-    await db.githubRepo.upsert({
-      where: { id: repo.id },
-      // Preserve owner's `hidden` and `promotedProjectId` selections
-      update: {
-        name: repo.name,
-        description: repo.description,
-        language: repo.language,
-        stars: repo.stars,
-        pushedAt: new Date(repo.pushedAt),
-        createdAt: new Date(repo.createdAt),
-        url: repo.url,
-      },
-      create: {
-        id: repo.id,
-        name: repo.name,
-        description: repo.description,
-        language: repo.language,
-        stars: repo.stars,
-        pushedAt: new Date(repo.pushedAt),
-        createdAt: new Date(repo.createdAt),
-        url: repo.url,
-        hidden: false,
-        promotedProjectId: null,
-      },
-    });
+  if (signal.repos.length > 0) {
+    await db.$transaction(
+      signal.repos.map((repo) =>
+        db.githubRepo.upsert({
+          where: { id: repo.id },
+          // Preserve owner's `hidden` and `promotedProjectId` selections
+          update: {
+            name: repo.name,
+            description: repo.description,
+            language: repo.language,
+            stars: repo.stars,
+            pushedAt: new Date(repo.pushedAt),
+            createdAt: new Date(repo.createdAt),
+            url: repo.url,
+          },
+          create: {
+            id: repo.id,
+            name: repo.name,
+            description: repo.description,
+            language: repo.language,
+            stars: repo.stars,
+            pushedAt: new Date(repo.pushedAt),
+            createdAt: new Date(repo.createdAt),
+            url: repo.url,
+            hidden: false,
+            promotedProjectId: null,
+          },
+        }),
+      ),
+    );
   }
 
   const jsonContributions = signal.contributions.map((day) => ({
