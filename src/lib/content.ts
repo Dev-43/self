@@ -68,16 +68,19 @@ export interface ContentDbClient {
     findFirst: (args: {
       where: { slug: string; published: boolean };
     }) => Promise<Project | null>;
+    count: () => Promise<number>;
   };
   hackathon: {
     findMany: (args: {
       where: { published: boolean };
     }) => Promise<Hackathon[]>;
+    count: () => Promise<number>;
   };
   timelineItem: {
     findMany: (args: {
       where: { published: boolean };
     }) => Promise<TimelineItem[]>;
+    count: () => Promise<number>;
   };
   skill: {
     findMany: () => Promise<Skill[]>;
@@ -158,7 +161,7 @@ function mapSiteSettings(row: SiteSettings): SeedSiteSettings {
   };
 }
 
-function mapProject(row: Project): SeedProject {
+export function mapProject(row: Project): SeedProject {
   const versions =
     row.versions &&
     typeof row.versions === "object" &&
@@ -283,7 +286,7 @@ export function createContentService(
         where: { published: true },
         orderBy: [{ sortWeight: "desc" }, { title: "asc" }],
       });
-      if (rows.length === 0) {
+      if (rows.length === 0 && (await client.project.count()) === 0) {
         throw new Error("Projects table not seeded");
       }
       return rows.map(mapProject);
@@ -308,7 +311,7 @@ export function createContentService(
       const rows = await client.hackathon.findMany({
         where: { published: true },
       });
-      if (rows.length === 0) {
+      if (rows.length === 0 && (await client.hackathon.count()) === 0) {
         throw new Error("Hackathons table not seeded");
       }
       return rows.map(mapHackathon);
@@ -322,7 +325,7 @@ export function createContentService(
       const rows = await client.timelineItem.findMany({
         where: { published: true },
       });
-      if (rows.length === 0) {
+      if (rows.length === 0 && (await client.timelineItem.count()) === 0) {
         throw new Error("Timeline table not seeded");
       }
       return rows.map(mapTimelineItem);

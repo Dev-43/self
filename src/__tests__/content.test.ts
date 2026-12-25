@@ -18,9 +18,9 @@ function createFailingDbClient(): ContentDbClient {
   const fail = () => Promise.reject(new Error("Neon database unreachable"));
   return {
     siteSettings: { findUnique: fail },
-    project: { findMany: fail, findFirst: fail },
-    hackathon: { findMany: fail },
-    timelineItem: { findMany: fail },
+    project: { findMany: fail, findFirst: fail, count: fail },
+    hackathon: { findMany: fail, count: fail },
+    timelineItem: { findMany: fail, count: fail },
     skill: { findMany: fail },
     writeup: { findMany: fail },
     githubSnapshot: { findUnique: fail },
@@ -140,9 +140,16 @@ describe("T0.6 content data access layer & seed fallback", () => {
       project: {
         findMany: () => Promise.resolve([]),
         findFirst: () => Promise.resolve(null),
+        count: () => Promise.resolve(0),
       },
-      hackathon: { findMany: () => Promise.resolve([]) },
-      timelineItem: { findMany: () => Promise.resolve([]) },
+      hackathon: {
+        findMany: () => Promise.resolve([]),
+        count: () => Promise.resolve(0),
+      },
+      timelineItem: {
+        findMany: () => Promise.resolve([]),
+        count: () => Promise.resolve(0),
+      },
       skill: { findMany: () => Promise.resolve([]) },
       writeup: { findMany: () => Promise.resolve([]) },
       githubSnapshot: { findUnique: () => Promise.resolve(null) },
@@ -156,5 +163,34 @@ describe("T0.6 content data access layer & seed fallback", () => {
     expect((await service.getPublishedHackathons()).length).toBeGreaterThan(0);
     expect((await service.getPublishedTimeline()).length).toBeGreaterThan(0);
     expect((await service.getSkills()).length).toBeGreaterThan(0);
+  });
+
+  it("returns an empty array instead of resurrecting seed items when owner unpublishes all rows", async () => {
+    const passthroughCache: CacheWrapper = (cb) => cb;
+    const seededButUnpublishedDb: ContentDbClient = {
+      ...createFailingDbClient(),
+      project: {
+        findMany: () => Promise.resolve([]),
+        findFirst: () => Promise.resolve(null),
+        count: () => Promise.resolve(3),
+      },
+      hackathon: {
+        findMany: () => Promise.resolve([]),
+        count: () => Promise.resolve(2),
+      },
+      timelineItem: {
+        findMany: () => Promise.resolve([]),
+        count: () => Promise.resolve(4),
+      },
+    };
+
+    const service = createContentService(
+      seededButUnpublishedDb,
+      passthroughCache,
+    );
+
+    expect(await service.getPublishedProjects()).toEqual([]);
+    expect(await service.getPublishedHackathons()).toEqual([]);
+    expect(await service.getPublishedTimeline()).toEqual([]);
   });
 });
