@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { usePreferences } from "@/components/shell/PreferencesProvider";
+import { isSafeSvgAttribute } from "@/lib/markdown-safety";
 
 function sanitizeSvgElement(svgMarkup: string): SVGElement | null {
   const parser = new DOMParser();
@@ -12,15 +13,13 @@ function sanitizeSvgElement(svgMarkup: string): SVGElement | null {
     return null;
   }
 
-  for (const script of root.querySelectorAll("script")) {
-    script.remove();
+  for (const blocked of root.querySelectorAll("script, iframe, object, embed")) {
+    blocked.remove();
   }
 
   for (const el of [root, ...root.querySelectorAll("*")]) {
     for (const attr of [...el.attributes]) {
-      const name = attr.name.toLowerCase();
-      const val = attr.value.trim().toLowerCase();
-      if (name.startsWith("on") || val.startsWith("javascript:")) {
+      if (!isSafeSvgAttribute(attr.name, attr.value)) {
         el.removeAttribute(attr.name);
       }
     }

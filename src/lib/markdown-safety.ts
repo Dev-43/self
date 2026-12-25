@@ -1,4 +1,46 @@
+import { resolveSafeUrl } from "@/lib/urls";
+
 const FENCED_OR_INLINE_CODE = /(```[\s\S]*?```|`[^`\n]+`)/g;
+const SVG_URL_ATTRS = new Set([
+  "href",
+  "xlink:href",
+  "src",
+  "action",
+  "formaction",
+]);
+
+/**
+ * Rejects event handlers (`on*`), control-char obfuscated `javascript:` /
+ * `vbscript:` / `data:` payloads, and unsafe link targets in rendered SVGs.
+ */
+export function isSafeSvgAttribute(
+  rawName: string,
+  rawValue: string,
+): boolean {
+  const name = rawName.trim().toLowerCase();
+  if (name.startsWith("on")) {
+    return false;
+  }
+
+  const stripped = rawValue.replace(/[\u0000-\u0020]+/g, "").toLowerCase();
+  if (
+    stripped.includes("javascript:") ||
+    stripped.includes("vbscript:") ||
+    stripped.includes("data:")
+  ) {
+    return false;
+  }
+
+  if (SVG_URL_ATTRS.has(name)) {
+    const trimmed = rawValue.trim();
+    if (trimmed.startsWith("#")) {
+      return true;
+    }
+    return resolveSafeUrl(trimmed, { allowRelative: true }) !== null;
+  }
+
+  return true;
+}
 
 /**
  * Disables raw HTML tags in Markdown while leaving fenced and inline code untouched.

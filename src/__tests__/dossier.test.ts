@@ -3,9 +3,24 @@ import { parseAgentTrace } from "@/lib/agent-trace";
 import {
   DEFAULT_PROJECT_MERMAID,
   disableRawHtmlInMarkdown,
+  isSafeSvgAttribute,
 } from "@/lib/markdown-safety";
 
 describe("T2.3 dossier Markdown safety & architecture fallbacks", () => {
+  it("blocks event handlers, tab-obfuscated javascript:, and data: attributes on rendered SVGs", () => {
+    expect(isSafeSvgAttribute("onload", "alert(1)")).toBe(false);
+    expect(isSafeSvgAttribute("href", "javascript:alert(1)")).toBe(false);
+    expect(isSafeSvgAttribute("href", "java\tscript:alert(1)")).toBe(false);
+    expect(isSafeSvgAttribute("xlink:href", "data:text/html,<script>1</script>")).toBe(
+      false,
+    );
+    expect(isSafeSvgAttribute("href", "//evil.example/payload")).toBe(false);
+
+    expect(isSafeSvgAttribute("href", "#mermaid-node-1")).toBe(true);
+    expect(isSafeSvgAttribute("href", "/projects/nexus")).toBe(true);
+    expect(isSafeSvgAttribute("href", "https://github.com/Dev-43")).toBe(true);
+    expect(isSafeSvgAttribute("marker-end", "url(#arrowhead)")).toBe(true);
+  });
   it("escapes raw HTML tags outside code spans while preserving code blocks", () => {
     const input = [
       "Hello <script>alert(1)</script> and <img src=x onerror=alert(1)>",
