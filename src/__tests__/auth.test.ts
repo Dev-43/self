@@ -9,12 +9,14 @@ import {
   decryptSecret,
   encryptSecret,
 } from "@/lib/auth/crypto";
+import { verifySameOrigin } from "@/lib/auth/origin";
 import {
   signChallengeToken,
   signSession,
   verifyChallengeToken,
   verifySession,
 } from "@/lib/auth/session";
+import { isValidSetupToken } from "@/lib/auth/setup";
 import {
   createTotpSetup,
   generateCurrentTotpCode,
@@ -127,5 +129,31 @@ describe("T5.1 hardened admin auth primitives", () => {
 
     expect(parsed).toHaveLength(2);
     expect(parsed.map((p) => p.id)).toEqual(["cred-laptop", "cred-phone"]);
+  });
+
+  it("validates one-time ADMIN_SETUP_TOKEN in constant time and enforces same-origin CSRF checks", () => {
+    expect(
+      isValidSetupToken(
+        "setup-secret-token-12345",
+        "setup-secret-token-12345",
+      ),
+    ).toBe(true);
+    expect(
+      isValidSetupToken("wrong-token-12345", "setup-secret-token-12345"),
+    ).toBe(false);
+    // Reject weak/short setup tokens (< 16 chars)
+    expect(isValidSetupToken("short", "short")).toBe(false);
+
+    const validHeaders = new Headers({
+      host: "localhost:3000",
+      origin: "http://localhost:3000",
+    });
+    expect(verifySameOrigin(validHeaders)).toBe(true);
+
+    const csrfHeaders = new Headers({
+      host: "localhost:3000",
+      origin: "https://evil.example",
+    });
+    expect(verifySameOrigin(csrfHeaders)).toBe(false);
   });
 });
