@@ -48,7 +48,9 @@ export function ProjectCard({
       ) : null}
 
       {/* Thumbnail or maazx-style GitHub-icon fallback */}
-      {thumbnail && !thumbnail.isExternal ? (
+      {thumbnail &&
+      (!thumbnail.isExternal ||
+        thumbnail.href.includes(".public.blob.vercel-storage.com/")) ? (
         <div className="pf-img-outline relative mb-4 aspect-[16/9] w-full overflow-hidden rounded-xl bg-elevated">
           <Image
             src={thumbnail.href}
