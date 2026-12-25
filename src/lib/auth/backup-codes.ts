@@ -28,10 +28,18 @@ export function hashBackupCodes(codes: readonly string[]): string[] {
 export function verifyAndConsumeBackupCode(
   inputCode: string,
   storedHashes: readonly string[],
-): { valid: boolean; remainingHashes: string[] } {
+): {
+  valid: boolean;
+  matchedHash: string | null;
+  remainingHashes: string[];
+} {
   const normalized = normalizeBackupCode(inputCode);
   if (normalized.length !== 8) {
-    return { valid: false, remainingHashes: [...storedHashes] };
+    return {
+      valid: false,
+      matchedHash: null,
+      remainingHashes: [...storedHashes],
+    };
   }
 
   const candidateHash = hashBackupCode(normalized);
@@ -44,11 +52,16 @@ export function verifyAndConsumeBackupCode(
   }
 
   if (matchedIndex === -1) {
-    return { valid: false, remainingHashes: [...storedHashes] };
+    return {
+      valid: false,
+      matchedHash: null,
+      remainingHashes: [...storedHashes],
+    };
   }
 
   return {
     valid: true,
+    matchedHash: storedHashes[matchedIndex],
     remainingHashes: storedHashes.filter((_, idx) => idx !== matchedIndex),
   };
 }

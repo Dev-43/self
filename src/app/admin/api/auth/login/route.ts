@@ -4,7 +4,6 @@ import { z } from "zod";
 import { verifyAndConsumeBackupCode } from "@/lib/auth/backup-codes";
 import { constantTimeEqual } from "@/lib/auth/crypto";
 import {
-  computeNextFailureState,
   GENERIC_AUTH_ERROR,
   GENERIC_RATE_ERROR,
   isAccountLocked,
@@ -50,12 +49,22 @@ const loginSchema = z.discriminatedUnion("method", [
   }),
 ]);
 
-async function recordFailure(adminId: string, currentAttempts: number) {
-  const nextState = computeNextFailureState(currentAttempts);
-  await db.adminUser.update({
+async function recordFailure(adminId: string) {
+  const updated = await db.adminUser.update({
     where: { id: adminId },
-    data: nextState,
+    data: { failedAttempts: { increment: 1 } },
+    select: { failedAttempts: true, lockedUntil: true },
   });
+
+  if (
+    updated.failedAttempts >= LOGIN_MAX_ATTEMPTS &&
+    !isAccountLocked(updated.lockedUntil)
+  ) {
+    await db.adminUser.update({
+      where: { id: adminId },
+      data: { lockedUntil: new Date(Date.now() + LOGIN_WINDOW_MS) },
+    });
+  }
 }
 
 export async function POST(request: Request) {
@@ -152,7 +161,7 @@ export async function POST(request: Request) {
   if (parsed.data.method === "passkey-verify") {
     const challenge = await consumeWebAuthnChallengeCookie("login");
     if (!challenge) {
-      await recordFailure(admin.id, admin.failedAttempts);
+      await recordFailure(admin.id);
       return NextResponse.json(
         { ok: false, error: GENERIC_AUTH_ERROR },
         { status: 401 },
@@ -161,7 +170,7 @@ export async function POST(request: Request) {
 
     const freshNonce = await consumeOneTimeValue("webauthn-login", challenge);
     if (!freshNonce) {
-      await recordFailure(admin.id, admin.failedAttempts);
+      await recordFailure(admin.id);
       return NextResponse.json(
         { ok: false, error: GENERIC_AUTH_ERROR },
         { status: 401 },
@@ -178,7 +187,7 @@ export async function POST(request: Request) {
         requestOrigin,
       });
     } catch {
-      await recordFailure(admin.id, admin.failedAttempts);
+      await recordFailure(admin.id);
       return NextResponse.json(
         { ok: false, error: GENERIC_AUTH_ERROR },
         { status: 401 },
@@ -186,7 +195,7 @@ export async function POST(request: Request) {
     }
 
     if (!outcome.verified || !outcome.credentialId) {
-      await recordFailure(admin.id, admin.failedAttempts);
+      await recordFailure(admin.id);
       return NextResponse.json(
         { ok: false, error: GENERIC_AUTH_ERROR },
         { status: 401 },
@@ -224,7 +233,7 @@ export async function POST(request: Request) {
 
   if (parsed.data.method === "totp") {
     if (!usernameMatches || !admin.totpSecretEnc) {
-      await recordFailure(admin.id, admin.failedAttempts);
+      await recordFailure(admin.id);
       return NextResponse.json(
         { ok: false, error: GENERIC_AUTH_ERROR },
         { status: 401 },
@@ -238,7 +247,7 @@ export async function POST(request: Request) {
     );
 
     if (!totpOutcome.valid || totpOutcome.timeStep === null) {
-      await recordFailure(admin.id, admin.failedAttempts);
+      await recordFailure(admin.id);
       return NextResponse.json(
         { ok: false, error: GENERIC_AUTH_ERROR },
         { status: 401 },
@@ -262,7 +271,7 @@ export async function POST(request: Request) {
     });
 
     if (updated.count !== 1) {
-      await recordFailure(admin.id, admin.failedAttempts);
+      await recordFailure(admin.id);
       return NextResponse.json(
         { ok: false, error: GENERIC_AUTH_ERROR },
         { status: 401 },
@@ -279,7 +288,7 @@ export async function POST(request: Request) {
 
   // Backup code login
   if (!usernameMatches) {
-    await recordFailure(admin.id, admin.failedAttempts);
+    await recordFailure(admin.id);
     return NextResponse.json(
       { ok: false, error: GENERIC_AUTH_ERROR },
       { status: 401 },
@@ -291,8 +300,20 @@ export async function POST(request: Request) {
     admin.backupCodeHashes,
   );
 
-  if (!backupCheck.valid) {
-    await recordFailure(admin.id, admin.failedAttempts);
+  if (!backupCheck.valid || !backupCheck.matchedHash) {
+    await recordFailure(admin.id);
+    return NextResponse.json(
+      { ok: false, error: GENERIC_AUTH_ERROR },
+      { status: 401 },
+    );
+  }
+
+  const freshBackup = await consumeOneTimeValue(
+    "backup-code",
+    `${admin.id}:${backupCheck.matchedHash}`,
+  );
+  if (!freshBackup) {
+    await recordFailure(admin.id);
     return NextResponse.json(
       { ok: false, error: GENERIC_AUTH_ERROR },
       { status: 401 },

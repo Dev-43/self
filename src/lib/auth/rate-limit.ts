@@ -17,33 +17,28 @@ export async function checkRateLimit(options: {
 }): Promise<{ allowed: boolean; remaining: number }> {
   const { key, limit, windowMs } = options;
   const now = new Date();
+  const cutoff = new Date(now.getTime() - windowMs);
 
-  const existing = await db.rateLimit.findUnique({ where: { key } });
+  const rows = await db.$queryRaw<Array<{ count: number }>>`
+    INSERT INTO "RateLimit" ("key", "count", "windowStart")
+    VALUES (${key}, 1, ${now})
+    ON CONFLICT ("key") DO UPDATE
+    SET
+      "count" = CASE
+        WHEN "RateLimit"."windowStart" <= ${cutoff} THEN 1
+        ELSE "RateLimit"."count" + 1
+      END,
+      "windowStart" = CASE
+        WHEN "RateLimit"."windowStart" <= ${cutoff} THEN ${now}
+        ELSE "RateLimit"."windowStart"
+      END
+    RETURNING "count"
+  `;
 
-  if (
-    !existing ||
-    now.getTime() - existing.windowStart.getTime() >= windowMs
-  ) {
-    await db.rateLimit.upsert({
-      where: { key },
-      update: { count: 1, windowStart: now },
-      create: { key, count: 1, windowStart: now },
-    });
-    return { allowed: true, remaining: Math.max(0, limit - 1) };
-  }
-
-  if (existing.count >= limit) {
-    return { allowed: false, remaining: 0 };
-  }
-
-  const updated = await db.rateLimit.update({
-    where: { key },
-    data: { count: { increment: 1 } },
-  });
-
+  const count = Number(rows[0]?.count ?? 1);
   return {
-    allowed: updated.count <= limit,
-    remaining: Math.max(0, limit - updated.count),
+    allowed: count <= limit,
+    remaining: Math.max(0, limit - count),
   };
 }
 
