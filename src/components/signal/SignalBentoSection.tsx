@@ -102,9 +102,9 @@ export function SignalBentoSection({
         <SignalSyncLabel snapshot={signal.snapshot} />
       </div>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-6 lg:grid-cols-12">
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-6 lg:grid-cols-12">
         {/* Tile 1: Contribution Mesh */}
-        <div className="rounded-2xl border border-hud bg-surface p-5 md:col-span-6 lg:col-span-8">
+        <div className="min-w-0 rounded-2xl border border-hud bg-surface p-5 md:col-span-6 lg:col-span-8">
           <div className="mb-3 flex items-center justify-between gap-2">
             <h3 className="font-mono text-xs font-medium text-primary">
               Contribution Mesh
@@ -125,7 +125,7 @@ export function SignalBentoSection({
         </div>
 
         {/* Tile 2: Totals & Streak */}
-        <div className="flex flex-col justify-between rounded-2xl border border-hud bg-surface p-5 md:col-span-6 lg:col-span-4">
+        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-hud bg-surface p-5 md:col-span-6 lg:col-span-4">
           <h3 className="font-mono text-xs font-medium text-primary">
             Output &amp; Cadence
           </h3>
@@ -155,7 +155,7 @@ export function SignalBentoSection({
         </div>
 
         {/* Tile 3: Recent / New Repos (top 4 by push) */}
-        <div className="rounded-2xl border border-hud bg-surface p-5 md:col-span-3 lg:col-span-5">
+        <div className="min-w-0 rounded-2xl border border-hud bg-surface p-5 md:col-span-3 lg:col-span-5">
           <h3 className="font-mono text-xs font-medium text-primary">
             Recent Repositories
           </h3>
@@ -200,7 +200,7 @@ export function SignalBentoSection({
         </div>
 
         {/* Tile 4: Flagged (repos promoted to projects) */}
-        <div className="rounded-2xl border border-hud bg-surface p-5 md:col-span-3 lg:col-span-4">
+        <div className="min-w-0 rounded-2xl border border-hud bg-surface p-5 md:col-span-3 lg:col-span-4">
           <h3 className="font-mono text-xs font-medium text-primary">
             Flagged Codebases
           </h3>
@@ -232,7 +232,7 @@ export function SignalBentoSection({
         </div>
 
         {/* Tile 5: LinkedIn + Direct Email */}
-        <div className="flex flex-col gap-4 md:col-span-6 lg:col-span-3">
+        <div className="flex min-w-0 flex-col gap-4 md:col-span-6 lg:col-span-3">
           <a
             href={linkedinUrl}
             target="_blank"

@@ -88,7 +88,7 @@ export function ContributionMesh({
   const svgHeight = 7 * step;
 
   return (
-    <div>
+    <div className="min-w-0">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted">
         <span className="tabular-nums">
           {selected
