@@ -1,0 +1,131 @@
+import { beforeAll, describe, expect, it } from "vitest";
+import {
+  generateBackupCodes,
+  hashBackupCodes,
+  verifyAndConsumeBackupCode,
+} from "@/lib/auth/backup-codes";
+import {
+  constantTimeEqual,
+  decryptSecret,
+  encryptSecret,
+} from "@/lib/auth/crypto";
+import {
+  signChallengeToken,
+  signSession,
+  verifyChallengeToken,
+  verifySession,
+} from "@/lib/auth/session";
+import {
+  createTotpSetup,
+  generateCurrentTotpCode,
+  verifyPlainTotp,
+} from "@/lib/auth/totp";
+import { parseStoredPasskeys } from "@/lib/auth/webauthn";
+
+describe("T5.1 hardened admin auth primitives", () => {
+  beforeAll(() => {
+    process.env.AUTH_SECRET = "unit-test-auth-secret-32-bytes-minimum!!";
+    process.env.TOTP_ENCRYPTION_KEY =
+      "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+  });
+
+  it("encrypts and decrypts TOTP secrets via AES-256-GCM and rejects tampered tags", () => {
+    const cipher = encryptSecret("JBSWY3DPEHPK3PXP");
+    expect(decryptSecret(cipher)).toBe("JBSWY3DPEHPK3PXP");
+
+    const [iv, tag, body] = cipher.split(":");
+    const flippedTag = `${tag.slice(0, -1)}${tag.endsWith("0") ? "1" : "0"}`;
+    expect(() => decryptSecret(`${iv}:${flippedTag}:${body}`)).toThrow();
+    expect(constantTimeEqual("same-token", "same-token")).toBe(true);
+    expect(constantTimeEqual("same-token", "diff-token")).toBe(false);
+  });
+
+  it("signs and verifies pf_admin session & challenge HMAC tokens in constant time", () => {
+    const sessionToken = signSession({ userId: "admin-1", username: "devesh" });
+    expect(verifySession(sessionToken)).toEqual({
+      userId: "admin-1",
+      username: "devesh",
+    });
+
+    const tampered = `${sessionToken.slice(0, -2)}aa`;
+    expect(verifySession(tampered)).toBeNull();
+
+    const challengeToken = signChallengeToken("random-challenge-xyz", "login");
+    expect(verifyChallengeToken(challengeToken, "login")).toBe(
+      "random-challenge-xyz",
+    );
+    // Reject cross-purpose challenge replay (login token used on setup)
+    expect(verifyChallengeToken(challengeToken, "setup")).toBeNull();
+  });
+
+  it("enforces single-use TOTP time-step replay protection and single-use backup codes", async () => {
+    const setup = await createTotpSetup("devesh");
+    expect(setup.otpauthUri).toContain("Devesh%20Portfolio%20Admin");
+    expect(setup.qrDataUrl.startsWith("data:image/png;base64,")).toBe(true);
+
+    const fixedEpoch = 1_800_000_000;
+    const code = generateCurrentTotpCode(setup.secret, fixedEpoch);
+
+    const first = verifyPlainTotp(code, setup.secret, null, fixedEpoch);
+    expect(first.valid).toBe(true);
+    expect(first.timeStep).toBe(Math.floor(fixedEpoch / 30));
+
+    // Replaying the exact same TOTP step must fail
+    const replay = verifyPlainTotp(
+      code,
+      setup.secret,
+      first.timeStep,
+      fixedEpoch,
+    );
+    expect(replay.valid).toBe(false);
+
+    // Next 30-second step succeeds
+    const nextCode = generateCurrentTotpCode(setup.secret, fixedEpoch + 30);
+    const second = verifyPlainTotp(
+      nextCode,
+      setup.secret,
+      first.timeStep,
+      fixedEpoch + 30,
+    );
+    expect(second.valid).toBe(true);
+
+    // Backup codes
+    const backupCodes = generateBackupCodes(8);
+    expect(backupCodes).toHaveLength(8);
+    const hashes = hashBackupCodes(backupCodes);
+
+    const consumed = verifyAndConsumeBackupCode(backupCodes[0], hashes);
+    expect(consumed.valid).toBe(true);
+    expect(consumed.remainingHashes).toHaveLength(7);
+
+    const reused = verifyAndConsumeBackupCode(
+      backupCodes[0],
+      consumed.remainingHashes,
+    );
+    expect(reused.valid).toBe(false);
+  });
+
+  it("parses multiple passkey credentials (e.g. laptop + phone) safely from JSON", () => {
+    const parsed = parseStoredPasskeys([
+      {
+        id: "cred-laptop",
+        publicKey: "cHVia2V5MQ",
+        counter: 2,
+        transports: ["internal"],
+        label: "Laptop",
+        createdAt: "2026-12-25T00:00:00.000Z",
+      },
+      {
+        id: "cred-phone",
+        publicKey: "cHVia2V5Mg",
+        counter: 0,
+        transports: ["hybrid"],
+        label: "Phone",
+      },
+      { malformed: true },
+    ]);
+
+    expect(parsed).toHaveLength(2);
+    expect(parsed.map((p) => p.id)).toEqual(["cred-laptop", "cred-phone"]);
+  });
+});
