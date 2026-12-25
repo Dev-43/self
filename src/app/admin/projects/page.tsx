@@ -1,7 +1,7 @@
 import { AdminNav } from "@/components/admin/AdminNav";
 import { ProjectsManager } from "@/components/admin/ProjectsManager";
-import type { SeedProject } from "@/data/seed";
 import { requireAdmin } from "@/lib/auth/guard";
+import { mapProject } from "@/lib/content";
 import { db } from "@/lib/db";
 
 interface AdminProjectsPageProps {
@@ -18,48 +18,20 @@ export default async function AdminProjectsPage({
     orderBy: [{ sortWeight: "desc" }, { title: "asc" }],
   });
 
-  const projects: SeedProject[] = rows.map((row) => ({
-    id: row.id,
-    slug: row.slug,
-    title: row.title,
-    tier: row.tier,
-    status: row.status,
-    startDate: row.startDate,
-    endDate: row.endDate,
-    tags: row.tags,
-    summary: row.summary,
-    problem: row.problem,
-    approach: row.approach,
-    result: row.result,
-    stack: row.stack,
-    sourceUrl: row.sourceUrl,
-    liveUrl: row.liveUrl,
-    demoUrl: row.demoUrl,
-    metric: row.metric,
-    versions:
-      row.versions &&
-      typeof row.versions === "object" &&
-      !Array.isArray(row.versions)
-        ? (row.versions as Record<string, string>)
-        : null,
-    trace: row.trace ?? null,
-    dossierMd: row.dossierMd,
-    images: row.images,
-    githubRepo: row.githubRepo,
-    sortWeight: row.sortWeight,
-    published: row.published,
-  }));
-
+  const projects = rows.map(mapProject);
   const editingProject = edit
     ? projects.find((p) => p.slug === edit) ?? null
     : null;
+  const managerKey = `${editingProject?.id ?? "create"}:${projects
+    .map((p) => `${p.id}:${p.sortWeight}`)
+    .join(",")}`;
 
   return (
     <>
       <AdminNav username={admin.username} />
       <main id="main-content" className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <ProjectsManager
-          key={editingProject?.id ?? "create"}
+          key={managerKey}
           projects={projects}
           editingProject={editingProject}
         />

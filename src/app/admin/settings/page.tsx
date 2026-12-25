@@ -166,6 +166,7 @@ export default async function AdminSettingsPage() {
                 Resume URL (auto-filled when uploading PDF below)
               </label>
               <input
+                key={settings.resumeUrl}
                 id="set-resume-url"
                 name="resumeUrl"
                 required

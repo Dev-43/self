@@ -395,6 +395,15 @@ export async function saveSettingsAction(formData: FormData): Promise<void> {
 
   const safeResume =
     cleanOptionalUrl(parsed.resumeUrl, true) ?? "[BLANK: resume PDF URL]";
+  const existing = await db.siteSettings.findUnique({
+    where: { id: "singleton" },
+    select: { resumeUrl: true, resumeUpdatedAt: true },
+  });
+  const resumeUpdatedAt = safeResume.startsWith("[BLANK")
+    ? null
+    : existing?.resumeUrl === safeResume
+      ? existing.resumeUpdatedAt
+      : new Date();
 
   const data = {
     name: parsed.name,
@@ -406,6 +415,7 @@ export async function saveSettingsAction(formData: FormData): Promise<void> {
     nowBuilding: parsed.nowBuilding,
     nowLearning: parsed.nowLearning,
     resumeUrl: safeResume,
+    resumeUpdatedAt,
     socials: {
       github: parsed.github,
       linkedin: parsed.linkedin,
