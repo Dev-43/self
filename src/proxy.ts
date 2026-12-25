@@ -78,6 +78,12 @@ async function verifyAdminCookieEdge(
   }
 }
 
+const PUBLIC_ADMIN_AUTH_APIS = new Set([
+  "/admin/api/auth/setup",
+  "/admin/api/auth/login",
+  "/admin/api/auth/logout",
+]);
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -85,8 +91,8 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const isSetupRoute = pathname.startsWith("/admin/setup/");
-  const isPublicAuthApi = pathname.startsWith("/admin/api/auth/");
+  const isSetupRoute = /^\/admin\/setup\/[^/]+$/.test(pathname);
+  const isPublicAuthApi = PUBLIC_ADMIN_AUTH_APIS.has(pathname);
   const isLoginPage = pathname === "/admin/login";
 
   const cookieVal = request.cookies.get(ADMIN_COOKIE_NAME)?.value;

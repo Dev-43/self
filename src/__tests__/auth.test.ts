@@ -1,3 +1,4 @@
+import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it } from "vitest";
 import {
   generateBackupCodes,
@@ -28,6 +29,7 @@ import {
   verifyPlainTotp,
 } from "@/lib/auth/totp";
 import { parseStoredPasskeys } from "@/lib/auth/webauthn";
+import { proxy } from "@/proxy";
 
 describe("T5.1 hardened admin auth primitives", () => {
   beforeAll(() => {
@@ -173,5 +175,30 @@ describe("T5.1 hardened admin auth primitives", () => {
     expect(fifth.lockedUntil).not.toBeNull();
     expect(isAccountLocked(fifth.lockedUntil, now + 1000)).toBe(true);
     expect(isAccountLocked(fifth.lockedUntil, now + 16 * 60_000)).toBe(false);
+  });
+
+  it("redirects unauthenticated /admin pages to /admin/login and returns 401 on /admin/api/* in proxy", async () => {
+    const dashReq = new NextRequest("http://localhost:3000/admin");
+    const dashRes = await proxy(dashReq);
+    expect(dashRes.status).toBe(307);
+    expect(dashRes.headers.get("location")).toBe(
+      "http://localhost:3000/admin/login",
+    );
+
+    const apiReq = new NextRequest("http://localhost:3000/admin/api/passkeys", {
+      method: "POST",
+    });
+    const apiRes = await proxy(apiReq);
+    expect(apiRes.status).toBe(401);
+
+    // Valid pf_admin cookie passes proxy
+    const validToken = signSession({ userId: "admin-1", username: "devesh" });
+    const authedReq = new NextRequest("http://localhost:3000/admin", {
+      headers: {
+        cookie: `pf_admin=${validToken}`,
+      },
+    });
+    const authedRes = await proxy(authedReq);
+    expect(authedRes.status).toBe(200);
   });
 });
