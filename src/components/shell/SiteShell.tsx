@@ -1,21 +1,21 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 import { FloatingNav } from "./FloatingNav";
 import { ScrollSpyRail } from "./ScrollSpyRail";
 import { SocialDock } from "./SocialDock";
 import { TickRuler } from "./TickRuler";
 import { useActiveSection } from "./useActiveSection";
 
-export function SiteShell({ children }: { children: ReactNode }) {
+function PublicTopChrome() {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin") ?? false;
   const isHome = pathname === "/";
   const activeSection = useActiveSection(!isAdmin && isHome);
 
   if (isAdmin) {
-    return <>{children}</>;
+    return null;
   }
 
   return (
@@ -29,8 +29,28 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <TickRuler />
       <FloatingNav activeSection={activeSection} />
       {isHome ? <ScrollSpyRail activeSection={activeSection} /> : null}
+    </>
+  );
+}
+
+function PublicBottomChrome() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+  return <SocialDock />;
+}
+
+export function SiteShell({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <Suspense fallback={null}>
+        <PublicTopChrome />
+      </Suspense>
       <div className="flex-1">{children}</div>
-      <SocialDock />
+      <Suspense fallback={null}>
+        <PublicBottomChrome />
+      </Suspense>
     </>
   );
 }
