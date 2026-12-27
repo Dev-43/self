@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { type ReactNode, Suspense } from "react";
+import { AchievementToasts } from "@/components/delight/AchievementToasts";
 import { FloatingNav } from "./FloatingNav";
 import { ScrollSpyRail } from "./ScrollSpyRail";
 import { SocialDock } from "./SocialDock";
@@ -38,7 +39,12 @@ function PublicBottomChrome() {
   if (pathname?.startsWith("/admin")) {
     return null;
   }
-  return <SocialDock />;
+  return (
+    <>
+      <AchievementToasts />
+      <SocialDock />
+    </>
+  );
 }
 
 export function SiteShell({ children }: { children: ReactNode }) {
