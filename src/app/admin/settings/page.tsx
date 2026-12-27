@@ -6,6 +6,8 @@ import { requireAdmin } from "@/lib/auth/guard";
 import { parseStoredPasskeys } from "@/lib/auth/webauthn";
 import { getSiteSettings } from "@/lib/content";
 
+export const instant = false;
+
 export default async function AdminSettingsPage() {
   const admin = await requireAdmin();
   const settings = await getSiteSettings();

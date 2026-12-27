@@ -4,6 +4,8 @@ import { SetupWizard } from "@/components/admin/SetupWizard";
 import { getOrCreateAdminForSetup } from "@/lib/auth/setup";
 import { parseStoredPasskeys } from "@/lib/auth/webauthn";
 
+export const instant = false;
+
 interface SetupPageProps {
   params: Promise<{ token: string }>;
 }

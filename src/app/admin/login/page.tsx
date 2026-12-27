@@ -3,6 +3,8 @@ import { connection } from "next/server";
 import { LoginForm } from "@/components/admin/LoginForm";
 import { getAdminSession } from "@/lib/auth/session";
 
+export const instant = false;
+
 export default async function AdminLoginPage() {
   await connection();
   const session = await getAdminSession();

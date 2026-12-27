@@ -12,6 +12,8 @@ import { AdminNav } from "@/components/admin/AdminNav";
 import { requireAdmin } from "@/lib/auth/guard";
 import { db } from "@/lib/db";
 
+export const instant = false;
+
 export default async function AdminContentPage() {
   const admin = await requireAdmin();
 

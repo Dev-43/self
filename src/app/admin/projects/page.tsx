@@ -4,6 +4,8 @@ import { requireAdmin } from "@/lib/auth/guard";
 import { mapProject } from "@/lib/content";
 import { db } from "@/lib/db";
 
+export const instant = false;
+
 interface AdminProjectsPageProps {
   searchParams: Promise<{ edit?: string }>;
 }

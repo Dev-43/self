@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { type ReactNode, Suspense } from "react";
 
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Admin | Devesh Dolas",
   robots: {
