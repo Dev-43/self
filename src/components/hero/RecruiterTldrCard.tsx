@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { CopyEmailButton } from "@/components/delight/CopyEmailButton";
 import type { SeedProject, SeedSiteSettings } from "@/data/seed";
-import { resolveResumeHref } from "@/lib/resume";
+import { formatResumeUpdatedLabel, resolveResumeHref } from "@/lib/resume";
 
 interface RecruiterTldrCardProps {
   settings: SeedSiteSettings;
@@ -29,6 +30,7 @@ export function RecruiterTldrCard({
   flagships,
 }: RecruiterTldrCardProps) {
   const resume = resolveResumeHref(settings.resumeUrl);
+  const resumeUpdatedLabel = formatResumeUpdatedLabel(settings.resumeUpdatedAt);
   const topStack = deriveTopStack(flagships, 8);
   const resumeProps = resume.isExternal
     ? { target: "_blank" as const, rel: "noopener noreferrer" }
@@ -53,13 +55,23 @@ export function RecruiterTldrCard({
           </p>
         </div>
 
-        <a
-          href={resume.href}
-          {...resumeProps}
-          className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent-gold px-5 py-2.5 text-sm font-medium text-accent-gold-fg transition-transform active:scale-[0.96]"
-        >
-          {resume.isPlaceholder ? "Resume [BLANK: PDF]" : "Download Resume"}
-        </a>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <CopyEmailButton email={settings.socials.email} />
+          <a
+            href={resume.href}
+            {...resumeProps}
+            className="inline-flex min-h-11 flex-col items-center justify-center rounded-xl bg-accent-gold px-5 py-2 text-sm font-medium text-accent-gold-fg transition-transform active:scale-[0.96]"
+          >
+            <span>
+              {resume.isPlaceholder ? "Resume [BLANK: PDF]" : "Download Resume"}
+            </span>
+            {resumeUpdatedLabel ? (
+              <span className="font-mono text-[11px] opacity-85">
+                {resumeUpdatedLabel}
+              </span>
+            ) : null}
+          </a>
+        </div>
       </div>
 
       <dl className="mt-5 grid gap-4 sm:grid-cols-2">

@@ -24,3 +24,20 @@ export function resolveResumeHref(
     isPlaceholder: false,
   };
 }
+
+export function formatResumeUpdatedLabel(
+  isoDate: string | null | undefined,
+): string | null {
+  if (!isoDate) return null;
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return null;
+
+  const formatted = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(parsed);
+
+  return `updated ${formatted}`;
+}

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CopyEmailButton } from "@/components/delight/CopyEmailButton";
 import type { SeedSiteSettings } from "@/data/seed";
-import { resolveResumeHref } from "@/lib/resume";
+import { formatResumeUpdatedLabel, resolveResumeHref } from "@/lib/resume";
 import { HudBackdrop } from "./HudBackdrop";
 import { IstClock } from "./IstClock";
 
@@ -10,23 +11,12 @@ interface HeroStatusWindowProps {
   visualSlot?: ReactNode;
 }
 
-function formatResumeDate(isoDate: string | null): string | null {
-  if (!isoDate) return null;
-  const parsed = new Date(isoDate);
-  if (Number.isNaN(parsed.getTime())) return null;
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(parsed);
-}
-
 export function HeroStatusWindow({
   settings,
   visualSlot,
 }: HeroStatusWindowProps) {
   const resume = resolveResumeHref(settings.resumeUrl);
-  const resumeUpdated = formatResumeDate(settings.resumeUpdatedAt);
+  const resumeUpdatedLabel = formatResumeUpdatedLabel(settings.resumeUpdatedAt);
 
   const resumeProps = resume.isExternal
     ? { target: "_blank" as const, rel: "noopener noreferrer" }
@@ -111,8 +101,8 @@ export function HeroStatusWindow({
               </svg>
               <span>
                 Resume
-                {resumeUpdated
-                  ? ` (updated ${resumeUpdated})`
+                {resumeUpdatedLabel
+                  ? ` (${resumeUpdatedLabel})`
                   : resume.isPlaceholder
                     ? " [BLANK: PDF]"
                     : ""}
@@ -152,14 +142,24 @@ export function HeroStatusWindow({
             <a
               href={resume.href}
               {...resumeProps}
-              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-hud bg-surface px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:border-accent-blue hover:bg-elevated active:scale-[0.96]"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-hud bg-surface px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:border-accent-blue hover:bg-elevated active:scale-[0.96]"
             >
-              Resume
+              <span>Resume</span>
+              {resumeUpdatedLabel ? (
+                <span className="font-mono text-xs text-muted">
+                  ({resumeUpdatedLabel})
+                </span>
+              ) : null}
             </a>
+
+            <CopyEmailButton
+              email={settings.socials.email}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-hud bg-surface px-4 py-2.5 font-mono text-xs font-medium text-primary transition-colors hover:border-accent-gold hover:bg-elevated active:scale-[0.96]"
+            />
 
             <Link
               href="#contact"
-              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-hud bg-transparent px-5 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-primary active:scale-[0.96]"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-hud bg-transparent px-4 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-primary active:scale-[0.96]"
             >
               Contact
             </Link>

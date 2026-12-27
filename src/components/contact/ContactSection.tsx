@@ -1,3 +1,4 @@
+import { CopyEmailButton } from "@/components/delight/CopyEmailButton";
 import type { SeedSiteSettings } from "@/data/seed";
 import { resolveSafeUrl } from "@/lib/urls";
 import { ContactTerminalForm } from "./ContactTerminalForm";
@@ -33,15 +34,20 @@ export function ContactSection({ settings }: { settings: SeedSiteSettings }) {
 
           <dl className="mt-6 space-y-3 font-mono text-xs">
             <div className="rounded-xl border border-hud bg-surface p-4">
-              <dt className="text-muted">Direct email</dt>
-              <dd className="mt-1">
-                <a
-                  href={`mailto:${settings.socials.email}`}
-                  className="text-primary underline decoration-accent-gold underline-offset-4 hover:text-accent-gold"
-                >
-                  {settings.socials.email}
-                </a>
-              </dd>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <dt className="text-muted">Direct email</dt>
+                  <dd className="mt-1">
+                    <a
+                      href={`mailto:${settings.socials.email}`}
+                      className="text-primary underline decoration-accent-gold underline-offset-4 hover:text-accent-gold"
+                    >
+                      {settings.socials.email}
+                    </a>
+                  </dd>
+                </div>
+                <CopyEmailButton email={settings.socials.email} />
+              </div>
             </div>
 
             <div className="rounded-xl border border-hud bg-surface p-4">
