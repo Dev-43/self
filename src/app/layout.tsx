@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { CommandPaletteHost } from "@/components/delight/CommandPaletteHost";
 import { THEME_INIT_SCRIPT } from "@/components/shell/PreferencesProvider";
 import { SiteShell } from "@/components/shell/SiteShell";
 import { fontVariablesClass } from "@/lib/fonts";
@@ -27,6 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col bg-canvas font-sans text-primary">
         <SiteShell>{children}</SiteShell>
+        <Suspense fallback={null}>
+          <CommandPaletteHost />
+        </Suspense>
       </body>
     </html>
   );

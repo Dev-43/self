@@ -114,6 +114,17 @@ export function FloatingNav({ activeSection }: FloatingNavProps) {
 
           <button
             type="button"
+            aria-label="Open command palette (Ctrl+K)"
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent("pf:open-palette"))
+            }
+            className="inline-flex min-h-10 items-center rounded-[10px] border border-hud bg-elevated/60 px-2.5 font-mono text-xs text-muted transition-colors hover:border-accent-blue hover:text-primary active:scale-[0.96]"
+          >
+            ⌘K
+          </button>
+
+          <button
+            type="button"
             aria-pressed={isRecruiterView}
             onClick={toggleView}
             className="pf-recruiter-btn inline-flex min-h-10 items-center rounded-[10px] border px-3 font-mono text-xs font-medium transition-colors active:scale-[0.96]"
