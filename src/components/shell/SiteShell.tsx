@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { type ReactNode, Suspense } from "react";
 import { AchievementToasts } from "@/components/delight/AchievementToasts";
+import { CursorSpotlight } from "@/components/delight/CursorSpotlight";
 import { FloatingNav } from "./FloatingNav";
 import { ScrollSpyRail } from "./ScrollSpyRail";
 import { SocialDock } from "./SocialDock";
@@ -28,6 +29,7 @@ function PublicTopChrome() {
         Skip to main content
       </a>
       <TickRuler />
+      <CursorSpotlight />
       <FloatingNav activeSection={activeSection} />
       {isHome ? <ScrollSpyRail activeSection={activeSection} /> : null}
     </>
