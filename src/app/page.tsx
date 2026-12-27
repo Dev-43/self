@@ -1,3 +1,4 @@
+import { ContactSection } from "@/components/contact/ContactSection";
 import { HeroStatusWindow } from "@/components/hero/HeroStatusWindow";
 import { RecruiterTldrCard } from "@/components/hero/RecruiterTldrCard";
 import { ReturnByCheckpointLoop } from "@/components/hero/ReturnByCheckpointLoop";
@@ -84,29 +85,7 @@ export default async function Home() {
 
       <CurrentlyBuildingStrip settings={settings} />
 
-      <section
-        id="contact"
-        aria-labelledby="heading-contact"
-        className="scroll-mt-28 border-t border-hud py-[var(--section-py)]"
-      >
-        <h2
-          id="heading-contact"
-          className="font-heading text-2xl font-semibold text-primary sm:text-3xl"
-        >
-          <span data-lore-only>Send a Message / </span>
-          <span>Contact</span>
-        </h2>
-        <p className="mt-2 font-mono text-xs text-muted">
-          Terminal contact form lands in Phase 6 — reach out directly at{" "}
-          <a
-            href={`mailto:${settings.socials.email}`}
-            className="text-primary underline decoration-accent-gold underline-offset-4"
-          >
-            {settings.socials.email}
-          </a>
-          .
-        </p>
-      </section>
+      <ContactSection settings={settings} />
 
       <SiteFooter settings={settings} />
     </main>
