@@ -2,10 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSiteSettings, getSkills } from "@/lib/content";
 
+const usesTitle = "Uses & Stack | Devesh Dolas";
+const usesDescription =
+  "Languages, agent orchestration frameworks, backend infrastructure, and developer tools I use.";
+
 export const metadata: Metadata = {
-  title: "Uses & Stack | Devesh Dolas",
-  description:
-    "Languages, agent orchestration frameworks, backend infrastructure, and developer tools I use.",
+  title: usesTitle,
+  description: usesDescription,
+  alternates: {
+    canonical: "/uses",
+  },
+  openGraph: {
+    type: "website",
+    url: "/uses",
+    title: usesTitle,
+    description: usesDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: usesTitle,
+    description: usesDescription,
+  },
 };
 
 const USES_SECTIONS = [

@@ -21,6 +21,7 @@ import {
   getSiteSettings,
   getSkills,
 } from "@/lib/content";
+import { buildPersonJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export default async function Home() {
   const [
@@ -43,11 +44,14 @@ export default async function Home() {
     getPublishedWriteups(),
   ]);
 
+  const personJsonLd = serializeJsonLd(buildPersonJsonLd(settings));
+
   return (
     <main
       id="main-content"
       className="mx-auto w-full max-w-[var(--container-max)] px-4 pb-12 pt-24 sm:px-6 md:pb-20 lg:px-8 xl:pl-40"
     >
+      <script type="application/ld+json">{personJsonLd}</script>
       <section
         id="hero"
         aria-label="Hero"

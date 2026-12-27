@@ -1,0 +1,8 @@
+<!-- [BLANK: custom owner crest SVG replaces DD HUD monogram when supplied] -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0B1120" />
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="#111A2E" stroke="#1E293B" stroke-width="2" />
+  <path d="M12 10H18M10 12V18M46 10H52M54 12V18M12 54H18M10 46V52M46 54H52M54 46V52" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+  <path d="M17 20H24.5C29.75 20 33 23.4 33 32C33 40.6 29.75 44 24.5 44H17V20ZM21.5 24V40H24.2C27.2 40 28.5 37.9 28.5 32C28.5 26.1 27.2 24 24.2 24H21.5Z" fill="#E6EDF3" />
+  <path d="M35.5 20H43C48.25 20 51.5 23.4 51.5 32C51.5 40.6 48.25 44 43 44H35.5V20ZM40 24V40H42.7C45.7 40 47 37.9 47 32C47 26.1 45.7 24 42.7 24H40Z" fill="#EAB308" />
+</svg>

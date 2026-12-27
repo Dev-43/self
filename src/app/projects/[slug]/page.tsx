@@ -32,9 +32,26 @@ export async function generateMetadata({
     };
   }
 
+  const pageTitle = `${project.title} | Devesh Dolas`;
+  const canonicalPath = `/projects/${project.slug}`;
+
   return {
-    title: `${project.title} | Devesh Dolas`,
+    title: pageTitle,
     description: project.summary,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      type: "article",
+      url: canonicalPath,
+      title: pageTitle,
+      description: project.summary,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: pageTitle,
+      description: project.summary,
+    },
   };
 }
 
