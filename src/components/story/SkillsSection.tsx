@@ -129,12 +129,12 @@ export function SkillsSection({
                   </span>
 
                   {skill.projects.length > 0 ? (
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
                       {skill.projects.map((proj) => (
                         <Link
                           key={proj.id}
                           href={`/projects/${proj.slug}`}
-                          className="inline-flex min-h-7 items-center rounded-md border border-hud bg-elevated/75 px-2 py-0.5 font-mono text-xs text-primary underline decoration-accent-blue underline-offset-4 transition-colors hover:border-accent-blue hover:text-accent-blue"
+                          className="relative inline-flex min-h-8 items-center rounded-md border border-hud bg-elevated/75 px-2.5 py-1 font-mono text-xs text-primary underline decoration-accent-blue underline-offset-4 transition-colors after:absolute after:-inset-1 after:content-[''] hover:border-accent-blue hover:text-accent-blue"
                         >
                           {proj.shortTitle}
                         </Link>

@@ -139,11 +139,11 @@ export function ArcsTimelineSection({
                 <div className="rounded-2xl border border-hud bg-surface p-4 sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                     <span
-                      className={
+                      className={`rounded-md border bg-elevated/65 px-2 py-0.5 font-medium text-primary ${
                         isLeadershipOrEdu
-                          ? "text-accent-gold"
-                          : "text-accent-blue"
-                      }
+                          ? "border-accent-gold/75"
+                          : "border-accent-blue/75"
+                      }`}
                     >
                       {KIND_LABELS[node.kind]}
                     </span>

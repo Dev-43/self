@@ -21,7 +21,7 @@ export function ScrollSpyRail({ activeSection }: ScrollSpyRailProps) {
               <Link
                 href={`#${section.id}`}
                 aria-current={isActive ? "true" : undefined}
-                className="group flex min-h-8 items-center gap-3 py-1"
+                className="group flex min-h-10 items-center gap-3 py-1"
               >
                 <span
                   aria-hidden="true"

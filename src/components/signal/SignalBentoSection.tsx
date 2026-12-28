@@ -179,7 +179,7 @@ export function SignalBentoSection({
                     </a>
                     <div className="flex shrink-0 items-center gap-1.5 font-mono text-[11px]">
                       {isNew ? (
-                        <span className="rounded border border-accent-gold/60 bg-elevated px-1.5 py-0.5 text-accent-gold">
+                        <span className="rounded border border-accent-gold/75 bg-surface px-1.5 py-0.5 font-medium text-primary">
                           NEW
                         </span>
                       ) : null}

@@ -78,7 +78,7 @@ export function BountyBoardSection({
                     </h3>
                   </div>
 
-                  <span className="inline-flex min-h-7 items-center rounded-lg border border-accent-gold/45 bg-elevated px-3 py-1 font-mono text-xs font-medium text-accent-gold">
+                  <span className="inline-flex min-h-7 items-center rounded-lg border border-accent-gold/75 bg-surface px-3 py-1 font-mono text-xs font-medium text-primary">
                     {item.result}
                   </span>
                 </div>

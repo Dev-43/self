@@ -225,7 +225,7 @@ export default async function ProjectDossierPage({ params }: DossierPageProps) {
                   key={version}
                   className="rounded-xl border border-hud bg-elevated/60 p-3.5"
                 >
-                  <dt className="font-mono text-xs font-medium text-accent-blue">
+                  <dt className="inline-block rounded border border-accent-blue/70 bg-surface px-2 py-0.5 font-mono text-xs font-medium text-primary">
                     {version}
                   </dt>
                   <dd className="mt-1 text-sm text-primary/90">{note}</dd>

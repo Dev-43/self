@@ -32,7 +32,7 @@ export function SiteFooter({ settings }: { settings: SeedSiteSettings }) {
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-9 inline-flex items-center text-muted transition-colors hover:text-primary"
+            className="inline-flex min-h-10 items-center text-muted transition-colors hover:text-primary"
           >
             GitHub
           </a>
@@ -40,13 +40,13 @@ export function SiteFooter({ settings }: { settings: SeedSiteSettings }) {
             href={linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-9 inline-flex items-center text-muted transition-colors hover:text-primary"
+            className="inline-flex min-h-10 items-center text-muted transition-colors hover:text-primary"
           >
             LinkedIn
           </a>
           <a
             href={`mailto:${settings.socials.email}`}
-            className="min-h-9 inline-flex items-center text-muted transition-colors hover:text-primary"
+            className="inline-flex min-h-10 items-center text-muted transition-colors hover:text-primary"
           >
             Email
           </a>
@@ -54,13 +54,14 @@ export function SiteFooter({ settings }: { settings: SeedSiteSettings }) {
             href={resume.href}
             target={resume.isExternal ? "_blank" : undefined}
             rel={resume.isExternal ? "noopener noreferrer" : undefined}
-            className="min-h-9 inline-flex items-center text-muted transition-colors hover:text-primary"
+            data-track-resume="true"
+            className="inline-flex min-h-10 items-center text-muted transition-colors hover:text-primary"
           >
             Resume
           </a>
           <Link
             href="/uses"
-            className="min-h-9 inline-flex items-center text-muted transition-colors hover:text-primary"
+            className="inline-flex min-h-10 items-center text-muted transition-colors hover:text-primary"
           >
             /uses
           </Link>
