@@ -11,9 +11,9 @@ export function StatusBadge({ status }: { status: SeedProjectStatus }) {
 
   const toneClass =
     meta.tone === "gold"
-      ? "border-accent-gold/50 bg-elevated text-accent-gold"
+      ? "border-accent-gold/75 bg-surface text-primary"
       : meta.tone === "blue"
-        ? "border-accent-blue/50 bg-elevated text-accent-blue"
+        ? "border-accent-blue/75 bg-surface text-primary"
         : "border-hud bg-elevated/70 text-muted";
 
   return (
@@ -30,7 +30,7 @@ export function StatusBadge({ status }: { status: SeedProjectStatus }) {
             setDismissed(true);
           }
         }}
-        className={`inline-flex min-h-7 items-center rounded-md border px-2 py-0.5 font-mono text-xs font-medium transition-colors ${toneClass}`}
+        className={`relative inline-flex min-h-7 items-center rounded-md border px-2 py-0.5 font-mono text-xs font-medium transition-colors after:absolute after:-inset-1.5 after:content-[''] ${toneClass}`}
       >
         {meta.label}
       </button>
@@ -44,7 +44,7 @@ export function StatusBadge({ status }: { status: SeedProjectStatus }) {
             : "opacity-0 group-focus-within/badge:opacity-100 group-hover/badge:opacity-100"
         }`}
       >
-        <span className="block font-mono text-[11px] font-medium text-accent-gold">
+        <span className="block font-mono text-[11px] font-semibold text-primary">
           {meta.label}
         </span>
         <span className="mt-0.5 block text-muted">{meta.description}</span>

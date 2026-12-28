@@ -19,13 +19,17 @@ export function HowIThinkList({
 
   return (
     <div>
-      <div className="mb-4 flex items-center justify-end gap-1 font-mono text-xs">
+      <div
+        role="group"
+        aria-label="Write-up density"
+        className="mb-4 flex items-center justify-end gap-1 font-mono text-xs"
+      >
         <span className="mr-1 text-muted">Density:</span>
         <button
           type="button"
           aria-pressed={density === "default"}
           onClick={() => setDensity("default")}
-          className={`min-h-8 rounded-lg px-2.5 py-1 transition-colors ${
+          className={`min-h-10 rounded-lg px-3 py-1.5 transition-colors ${
             density === "default"
               ? "bg-elevated text-primary"
               : "text-muted hover:text-primary"
@@ -40,7 +44,7 @@ export function HowIThinkList({
           type="button"
           aria-pressed={density === "long"}
           onClick={() => setDensity("long")}
-          className={`min-h-8 rounded-lg px-2.5 py-1 transition-colors ${
+          className={`min-h-10 rounded-lg px-3 py-1.5 transition-colors ${
             density === "long"
               ? "bg-elevated text-primary"
               : "text-muted hover:text-primary"

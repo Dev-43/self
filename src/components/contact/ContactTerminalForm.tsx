@@ -104,9 +104,12 @@ export function ContactTerminalForm() {
         <div>
           <label
             htmlFor={nameId}
-            className="block font-mono text-xs font-medium text-accent-blue"
+            className="block font-mono text-xs font-medium text-primary"
           >
-            &gt; name
+            <span aria-hidden="true" className="text-accent-blue">
+              &gt;{" "}
+            </span>
+            name
           </label>
           <input
             id={nameId}
@@ -127,9 +130,12 @@ export function ContactTerminalForm() {
         <div>
           <label
             htmlFor={emailId}
-            className="block font-mono text-xs font-medium text-accent-blue"
+            className="block font-mono text-xs font-medium text-primary"
           >
-            &gt; email
+            <span aria-hidden="true" className="text-accent-blue">
+              &gt;{" "}
+            </span>
+            email
           </label>
           <input
             id={emailId}
@@ -151,9 +157,12 @@ export function ContactTerminalForm() {
           <div className="flex items-baseline justify-between gap-2">
             <label
               htmlFor={messageId}
-              className="block font-mono text-xs font-medium text-accent-blue"
+              className="block font-mono text-xs font-medium text-primary"
             >
-              &gt; message
+              <span aria-hidden="true" className="text-accent-blue">
+                &gt;{" "}
+              </span>
+              message
             </label>
             <span className="font-mono text-[11px] text-muted tabular-nums">
               {message.length}/2000
@@ -190,7 +199,7 @@ export function ContactTerminalForm() {
             <p
               id={feedbackId}
               role="status"
-              className="font-mono text-xs text-accent-gold"
+              className="rounded-lg border border-accent-gold/60 bg-elevated px-3 py-1.5 font-mono text-xs text-primary"
             >
               {state.notice}
             </p>

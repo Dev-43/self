@@ -145,7 +145,7 @@ export function CommandPalette({
       overlayClassName="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs"
       contentClassName="pf-cmdk-dialog fixed left-1/2 top-[16vh] z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-2xl border border-hud bg-surface text-primary shadow-2xl shadow-black/45"
     >
-      <div className="flex items-center border-b border-hud px-4">
+      <div className="flex items-center border-b border-hud px-4 focus-within:border-accent-blue">
         <span
           aria-hidden="true"
           className="mr-2.5 font-mono text-xs text-accent-blue"
@@ -160,7 +160,7 @@ export function CommandPalette({
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close command palette"
-          className="ml-2 min-h-8 rounded-lg border border-hud bg-elevated px-2 py-1 font-mono text-[11px] text-muted hover:text-primary"
+          className="ml-2 min-h-10 min-w-10 rounded-lg border border-hud bg-elevated px-2.5 py-1 font-mono text-[11px] text-muted hover:text-primary"
         >
           Esc
         </button>

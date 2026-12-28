@@ -90,7 +90,7 @@ export function ContributionMesh({
   return (
     <div className="min-w-0">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted">
-        <span className="tabular-nums">
+        <span aria-live="polite" className="tabular-nums">
           {selected
             ? `${selected.date}: ${selected.count} contribution${selected.count === 1 ? "" : "s"}`
             : "Hover or tap a node to inspect daily commits"}
@@ -115,7 +115,7 @@ export function ContributionMesh({
       <div className="overflow-x-auto pb-1">
         <svg
           viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-          role="img"
+          role="group"
           aria-label="52-week GitHub contribution mesh"
           className="h-auto min-w-[34rem] w-full"
         >
@@ -131,6 +131,7 @@ export function ContributionMesh({
                 fill={LEVEL_FILLS[cell.level]}
                 stroke="var(--border-hud)"
                 strokeWidth="0.75"
+                role={cell.count > 0 ? "button" : undefined}
                 tabIndex={cell.count > 0 ? 0 : undefined}
                 aria-label={
                   cell.count > 0
@@ -140,6 +141,12 @@ export function ContributionMesh({
                 onMouseEnter={() => setSelected(cell)}
                 onFocus={() => setSelected(cell)}
                 onClick={() => setSelected(cell)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setSelected(cell);
+                  }
+                }}
                 className="cursor-pointer transition-opacity hover:opacity-85"
               />
             )),
