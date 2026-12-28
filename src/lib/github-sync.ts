@@ -38,6 +38,26 @@ export interface GithubSyncResult {
   streak: number;
 }
 
+const RATE_LIMIT_RETENTION_MS = 7 * 86_400_000;
+
+export async function pruneExpiredRateLimits(
+  now = new Date(),
+  deleteMany: typeof db.rateLimit.deleteMany = db.rateLimit.deleteMany.bind(
+    db.rateLimit,
+  ),
+): Promise<number> {
+  const cutoff = new Date(now.getTime() - RATE_LIMIT_RETENTION_MS);
+  const deleted = await deleteMany({
+    where: {
+      windowStart: { lt: cutoff },
+      NOT: {
+        key: { startsWith: "once:backup-code:" },
+      },
+    },
+  });
+  return deleted.count;
+}
+
 export async function persistGithubSignal(
   signal: ParsedGithubSignal,
 ): Promise<GithubSyncResult> {
@@ -103,6 +123,8 @@ export async function persistGithubSignal(
       note: `Synced ${signal.repos.length} repos (${signal.totalYear} contributions)`,
     },
   });
+
+  await pruneExpiredRateLimits(now).catch(() => 0);
 
   revalidateTag(CACHE_TAGS.github, "max");
 

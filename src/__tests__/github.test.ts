@@ -1,9 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildMeshWeeks } from "@/components/signal/ContributionMesh";
 import { isRepoCreatedRecently } from "@/components/signal/SignalBentoSection";
 import { computeContributionStreak, parse } from "@/lib/github";
 import { resolveSignalSyncNotice } from "@/lib/github-freshness";
-import { verifyCronBearer } from "@/lib/github-sync";
+import {
+  pruneExpiredRateLimits,
+  verifyCronBearer,
+} from "@/lib/github-sync";
 
 const FIXTURE_GRAPHQL_RESPONSE = {
   data: {
@@ -113,6 +116,23 @@ describe("T3.1 GitHub GraphQL pure parse() and streak calculation", () => {
     expect(verifyCronBearer("Basic secret-123", "secret-123")).toBe(false);
     expect(verifyCronBearer("Bearer wrong", "secret-123")).toBe(false);
     expect(verifyCronBearer("Bearer secret-123", "secret-123")).toBe(true);
+  });
+
+  it("prunes >7-day expired RateLimit windows while keeping permanent backup-code nonces", async () => {
+    const mockDeleteMany = vi.fn().mockResolvedValue({ count: 14 });
+    const now = new Date("2026-12-28T00:00:00.000Z");
+
+    const count = await pruneExpiredRateLimits(
+      now,
+      mockDeleteMany as unknown as Parameters<typeof pruneExpiredRateLimits>[1],
+    );
+    expect(count).toBe(14);
+    expect(mockDeleteMany).toHaveBeenCalledWith({
+      where: {
+        windowStart: { lt: new Date("2026-12-21T00:00:00.000Z") },
+        NOT: { key: { startsWith: "once:backup-code:" } },
+      },
+    });
   });
 
   it("builds a deterministic 52-week mesh and flags repos created < 30 days ago", () => {
