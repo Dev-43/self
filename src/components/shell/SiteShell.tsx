@@ -7,7 +7,6 @@ import { CursorSpotlight } from "@/components/delight/CursorSpotlight";
 import { FloatingNav } from "./FloatingNav";
 import { PortfolioAnalytics } from "./PortfolioAnalytics";
 import { ScrollSpyRail } from "./ScrollSpyRail";
-import { SocialDock } from "./SocialDock";
 import { TickRuler } from "./TickRuler";
 import { useActiveSection } from "./useActiveSection";
 
@@ -45,7 +44,6 @@ function PublicBottomChrome() {
   return (
     <>
       <AchievementToasts />
-      <SocialDock />
       <PortfolioAnalytics />
     </>
   );

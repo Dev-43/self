@@ -1,7 +1,54 @@
-import Link from "next/link";
-import { OWNER_LINKS } from "@/lib/sections";
+"use client";
 
-export function SocialDock() {
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { resolveResumeHref } from "@/lib/resume";
+import { resolveSafeUrl } from "@/lib/urls";
+
+interface SocialDockProps {
+  github: string;
+  linkedin: string;
+  email: string;
+  resumeUrl: string;
+}
+
+export function SocialDock({
+  github,
+  linkedin,
+  email,
+  resumeUrl,
+}: SocialDockProps) {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+
+  const githubHref =
+    resolveSafeUrl(github)?.href ?? "https://github.com/Dev-43";
+  const linkedinHref =
+    resolveSafeUrl(linkedin)?.href ??
+    "https://www.linkedin.com/in/devesh-dolas4353";
+  const resume = resolveResumeHref(resumeUrl);
+
+  const resumeIcon = (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6" />
+      <path d="M16 13H8" />
+      <path d="M16 17H8" />
+      <path d="M10 9H8" />
+    </svg>
+  );
+
   return (
     <aside
       aria-label="Social and contact links"
@@ -10,10 +57,10 @@ export function SocialDock() {
       <ul className="flex items-center gap-1 rounded-2xl border border-hud bg-surface/90 p-1.5 shadow-lg shadow-black/20 backdrop-blur-md md:flex-col">
         <li>
           <a
-            href={OWNER_LINKS.github}
+            href={githubHref}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub profile (Dev-43)"
+            aria-label="GitHub profile"
             className="flex h-10 w-10 items-center justify-center rounded-[10px] text-muted transition-colors hover:bg-elevated hover:text-primary"
           >
             <svg
@@ -33,7 +80,7 @@ export function SocialDock() {
         </li>
         <li>
           <a
-            href={OWNER_LINKS.linkedin}
+            href={linkedinHref}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn profile"
@@ -57,8 +104,8 @@ export function SocialDock() {
         </li>
         <li>
           <a
-            href={OWNER_LINKS.email}
-            aria-label={`Email ${OWNER_LINKS.emailAddress}`}
+            href={`mailto:${email}`}
+            aria-label={`Email ${email}`}
             className="flex h-10 w-10 items-center justify-center rounded-[10px] text-muted transition-colors hover:bg-elevated hover:text-primary"
           >
             <svg
@@ -77,28 +124,31 @@ export function SocialDock() {
           </a>
         </li>
         <li>
-          <Link
-            href="/#contact"
-            aria-label="Resume (jump to contact and status)"
-            className="flex h-10 w-10 items-center justify-center rounded-[10px] text-muted transition-colors hover:bg-elevated hover:text-primary"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+          {resume.isExternal ? (
+            <a
+              href={resume.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-resume="true"
+              aria-label="Open Resume PDF"
+              className="flex h-10 w-10 items-center justify-center rounded-[10px] text-muted transition-colors hover:bg-elevated hover:text-primary"
             >
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <path d="M14 2v6h6" />
-              <path d="M16 13H8" />
-              <path d="M16 17H8" />
-              <path d="M10 9H8" />
-            </svg>
-          </Link>
+              {resumeIcon}
+            </a>
+          ) : (
+            <Link
+              href={resume.isPlaceholder ? "/#contact" : resume.href}
+              data-track-resume="true"
+              aria-label={
+                resume.isPlaceholder
+                  ? "Resume (jump to Contact)"
+                  : "Open Resume"
+              }
+              className="flex h-10 w-10 items-center justify-center rounded-[10px] text-muted transition-colors hover:bg-elevated hover:text-primary"
+            >
+              {resumeIcon}
+            </Link>
+          )}
         </li>
       </ul>
     </aside>

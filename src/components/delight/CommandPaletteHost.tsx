@@ -1,3 +1,4 @@
+import { SocialDock } from "@/components/shell/SocialDock";
 import { getPublishedProjects, getSiteSettings } from "@/lib/content";
 import type { PaletteProjectItem } from "./CommandPalette";
 import { CommandPaletteLazy } from "./CommandPaletteLazy";
@@ -16,10 +17,18 @@ export async function CommandPaletteHost() {
   }));
 
   return (
-    <CommandPaletteLazy
-      projects={items}
-      email={settings.socials.email}
-      resumeUrl={settings.resumeUrl}
-    />
+    <>
+      <SocialDock
+        github={settings.socials.github}
+        linkedin={settings.socials.linkedin}
+        email={settings.socials.email}
+        resumeUrl={settings.resumeUrl}
+      />
+      <CommandPaletteLazy
+        projects={items}
+        email={settings.socials.email}
+        resumeUrl={settings.resumeUrl}
+      />
+    </>
   );
 }

@@ -55,10 +55,3 @@ export const PUBLIC_SECTIONS: readonly NavSection[] = [
     inTopNav: true,
   },
 ] as const;
-
-export const OWNER_LINKS = {
-  github: "https://github.com/Dev-43",
-  linkedin: "https://www.linkedin.com/in/devesh-dolas4353",
-  email: "mailto:deveshdolas9@gmail.com",
-  emailAddress: "deveshdolas9@gmail.com",
-} as const;
