@@ -19,6 +19,7 @@ export interface CommandPaletteProps {
   projects: readonly PaletteProjectItem[];
   email: string;
   resumeUrl: string;
+  defaultOpen?: boolean;
 }
 
 export function buildSectionPaletteTargets(isHome: boolean) {
@@ -42,11 +43,12 @@ export function CommandPalette({
   projects,
   email,
   resumeUrl,
+  defaultOpen = false,
 }: CommandPaletteProps) {
   const pathname = usePathname();
   const router = useRouter();
   const { theme, isRecruiterView, toggleTheme, toggleView } = usePreferences();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [copiedNotice, setCopiedNotice] = useState(false);
 
   const isAdmin = pathname?.startsWith("/admin") ?? false;

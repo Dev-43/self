@@ -15,7 +15,7 @@ export function formatIstTime(date: Date): string {
 }
 
 export function IstClock() {
-  const [label, setLabel] = useState<string>("IST --:--:--");
+  const [label, setLabel] = useState<string>("--:--:-- IST");
 
   useEffect(() => {
     const tick = () => setLabel(formatIstTime(new Date()));
@@ -40,7 +40,7 @@ export function IstClock() {
         <circle cx="8" cy="8" r="6" />
         <path d="M8 4.5V8l2.5 1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span>{label}</span>
+      <span className="inline-block min-w-[12ch]">{label}</span>
     </span>
   );
 }

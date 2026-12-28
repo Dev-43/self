@@ -31,6 +31,7 @@ export const caveat = Caveat({
   weight: ["500"],
   variable: "--font-caveat",
   display: "swap",
+  preload: false,
 });
 
 export const fontVariablesClass = [

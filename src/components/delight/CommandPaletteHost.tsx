@@ -1,5 +1,6 @@
 import { getPublishedProjects, getSiteSettings } from "@/lib/content";
-import { CommandPalette, type PaletteProjectItem } from "./CommandPalette";
+import type { PaletteProjectItem } from "./CommandPalette";
+import { CommandPaletteLazy } from "./CommandPaletteLazy";
 
 export async function CommandPaletteHost() {
   const [projects, settings] = await Promise.all([
@@ -15,7 +16,7 @@ export async function CommandPaletteHost() {
   }));
 
   return (
-    <CommandPalette
+    <CommandPaletteLazy
       projects={items}
       email={settings.socials.email}
       resumeUrl={settings.resumeUrl}
