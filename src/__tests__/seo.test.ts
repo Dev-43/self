@@ -1,12 +1,21 @@
 import { describe, expect, it } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
-import { redactAdminAnalyticsEvent } from "@/components/shell/PortfolioAnalytics";
+import {
+  isAnalyticsHostEnabled,
+  redactAdminAnalyticsEvent,
+} from "@/components/shell/PortfolioAnalytics";
 import { SEED_SITE_SETTINGS } from "@/data/seed";
 import { buildPersonJsonLd, serializeJsonLd } from "@/lib/seo";
 
 describe("T8.1 & T8.2 SEO metadata, robots, sitemap, JSON-LD, and analytics redaction", () => {
-  it("redacts /admin and /admin/setup/[token] events from Vercel Analytics beforeSend", () => {
+  it("enables Vercel Analytics on deployed domains while skipping localhost/127.0.0.1 and redacting /admin", () => {
+    expect(isAnalyticsHostEnabled("localhost")).toBe(false);
+    expect(isAnalyticsHostEnabled("127.0.0.1")).toBe(false);
+    expect(isAnalyticsHostEnabled("[::1]")).toBe(false);
+    expect(isAnalyticsHostEnabled("self-dev43.vercel.app")).toBe(true);
+    expect(isAnalyticsHostEnabled("deveshdolas.dev")).toBe(true);
+
     expect(
       redactAdminAnalyticsEvent({
         type: "pageview",

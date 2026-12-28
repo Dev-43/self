@@ -2,7 +2,14 @@
 
 import { track } from "@vercel/analytics";
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+export function isAnalyticsHostEnabled(hostname: string): boolean {
+  const normalized = hostname.trim().toLowerCase();
+  return normalized.length > 0 && !LOCAL_HOSTS.has(normalized);
+}
 
 export function redactAdminAnalyticsEvent(
   event: BeforeSendEvent,
@@ -20,11 +27,17 @@ export function redactAdminAnalyticsEvent(
   return event;
 }
 
-const IS_VERCEL_HOSTED = Boolean(process.env.NEXT_PUBLIC_VERCEL_ENV);
+const noopSubscribe = () => () => {};
 
 export function PortfolioAnalytics() {
+  const enabled = useSyncExternalStore(
+    noopSubscribe,
+    () => isAnalyticsHostEnabled(window.location.hostname),
+    () => false,
+  );
+
   useEffect(() => {
-    if (!IS_VERCEL_HOSTED) return undefined;
+    if (!enabled) return undefined;
 
     function onDocumentClick(event: MouseEvent) {
       const target = event.target instanceof Element ? event.target : null;
@@ -70,9 +83,9 @@ export function PortfolioAnalytics() {
       window.removeEventListener("pf:contact-sent", onContactSent);
       window.removeEventListener("pf:project-click", onProjectCustom);
     };
-  }, []);
+  }, [enabled]);
 
-  if (!IS_VERCEL_HOSTED) {
+  if (!enabled) {
     return null;
   }
 
