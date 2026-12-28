@@ -82,6 +82,7 @@ export function HeroStatusWindow({
             <a
               href={resume.href}
               {...resumeProps}
+              data-track-resume="true"
               className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-hud bg-surface/80 px-2.5 py-1 font-mono text-xs text-primary underline decoration-accent-blue/70 underline-offset-4 transition-colors hover:border-accent-blue hover:bg-elevated"
             >
               <svg
@@ -142,6 +143,7 @@ export function HeroStatusWindow({
             <a
               href={resume.href}
               {...resumeProps}
+              data-track-resume="true"
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-hud bg-surface px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:border-accent-blue hover:bg-elevated active:scale-[0.96]"
             >
               <span>Resume</span>

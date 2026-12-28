@@ -245,7 +245,14 @@ export function CommandPalette({
             <Command.Item
               key={proj.slug}
               value={`project ${proj.title} ${proj.slug} ${proj.tier}`}
-              onSelect={() => handleNavigate(`/projects/${proj.slug}`)}
+              onSelect={() => {
+                window.dispatchEvent(
+                  new CustomEvent("pf:project-click", {
+                    detail: { slug: proj.slug },
+                  }),
+                );
+                handleNavigate(`/projects/${proj.slug}`);
+              }}
               className="pf-cmdk-item"
             >
               <span className="truncate">{proj.title}</span>

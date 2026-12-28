@@ -139,6 +139,8 @@ export function ProjectCard({
         {showDossierLink ? (
           <Link
             href={`/projects/${project.slug}`}
+            data-track-project={project.slug}
+            data-track-kind="dossier"
             className="inline-flex min-h-10 items-center rounded-[10px] bg-elevated px-3.5 py-2 font-mono text-xs font-medium text-primary underline decoration-accent-gold decoration-2 underline-offset-4 transition-colors hover:border-accent-gold active:scale-[0.96]"
           >
             Mission dossier
@@ -150,6 +152,8 @@ export function ProjectCard({
             href={liveLink.href}
             target="_blank"
             rel="noopener noreferrer"
+            data-track-project={project.slug}
+            data-track-kind="live"
             className="inline-flex min-h-10 items-center rounded-[10px] border border-hud px-3 py-2 font-mono text-xs text-primary underline decoration-accent-blue underline-offset-4 transition-colors hover:border-accent-blue hover:bg-elevated active:scale-[0.96]"
           >
             Live
@@ -161,6 +165,8 @@ export function ProjectCard({
             href={demoLink.href}
             target="_blank"
             rel="noopener noreferrer"
+            data-track-project={project.slug}
+            data-track-kind="demo"
             className="inline-flex min-h-10 items-center rounded-[10px] border border-hud px-3 py-2 font-mono text-xs text-primary transition-colors hover:border-accent-blue hover:bg-elevated active:scale-[0.96]"
           >
             Demo
@@ -172,6 +178,8 @@ export function ProjectCard({
             href={sourceLink.href}
             target="_blank"
             rel="noopener noreferrer"
+            data-track-project={project.slug}
+            data-track-kind="source"
             className="inline-flex min-h-10 items-center rounded-[10px] border border-hud px-3 py-2 font-mono text-xs text-muted transition-colors hover:bg-elevated hover:text-primary active:scale-[0.96]"
           >
             Source

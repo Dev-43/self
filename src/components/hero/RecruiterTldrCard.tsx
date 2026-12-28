@@ -60,6 +60,7 @@ export function RecruiterTldrCard({
           <a
             href={resume.href}
             {...resumeProps}
+            data-track-resume="true"
             className="inline-flex min-h-11 flex-col items-center justify-center rounded-xl bg-accent-gold px-5 py-2 text-sm font-medium text-accent-gold-fg transition-transform active:scale-[0.96]"
           >
             <span>
@@ -100,6 +101,8 @@ export function RecruiterTldrCard({
                 >
                   <Link
                     href={`/projects/${project.slug}`}
+                    data-track-project={project.slug}
+                    data-track-kind="tldr"
                     className="text-sm font-medium text-primary underline decoration-accent-blue underline-offset-4 hover:text-accent-blue"
                   >
                     {project.title.split(":")[0]}

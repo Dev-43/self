@@ -5,6 +5,7 @@ import { type ReactNode, Suspense } from "react";
 import { AchievementToasts } from "@/components/delight/AchievementToasts";
 import { CursorSpotlight } from "@/components/delight/CursorSpotlight";
 import { FloatingNav } from "./FloatingNav";
+import { PortfolioAnalytics } from "./PortfolioAnalytics";
 import { ScrollSpyRail } from "./ScrollSpyRail";
 import { SocialDock } from "./SocialDock";
 import { TickRuler } from "./TickRuler";
@@ -45,6 +46,7 @@ function PublicBottomChrome() {
     <>
       <AchievementToasts />
       <SocialDock />
+      <PortfolioAnalytics />
     </>
   );
 }
