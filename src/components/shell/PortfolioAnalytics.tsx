@@ -20,8 +20,12 @@ export function redactAdminAnalyticsEvent(
   return event;
 }
 
+const IS_VERCEL_HOSTED = Boolean(process.env.NEXT_PUBLIC_VERCEL_ENV);
+
 export function PortfolioAnalytics() {
   useEffect(() => {
+    if (!IS_VERCEL_HOSTED) return undefined;
+
     function onDocumentClick(event: MouseEvent) {
       const target = event.target instanceof Element ? event.target : null;
       if (!target) return;
@@ -67,6 +71,10 @@ export function PortfolioAnalytics() {
       window.removeEventListener("pf:project-click", onProjectCustom);
     };
   }, []);
+
+  if (!IS_VERCEL_HOSTED) {
+    return null;
+  }
 
   return <Analytics beforeSend={redactAdminAnalyticsEvent} />;
 }
