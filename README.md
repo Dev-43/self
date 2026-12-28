@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Devesh Dolas — Portfolio
 
-## Getting Started
+Dark tactical HUD portfolio with a single-tree **Recruiter View** toggle, server-sanitized Markdown & Mermaid project dossiers, daily GitHub GraphQL Signal sync, Passkey + TOTP owner workspace, and DB-first Contact dispatch.
 
-First, run the development server:
+## Stack
+
+- **Framework:** Next.js 16.5 (App Router, Cache Components, Turbopack, TypeScript)
+- **Styling & Fonts:** Tailwind CSS 4 (`Newsreader`, `Plus Jakarta Sans`, `JetBrains Mono`, `Caveat` via `next/font/google`)
+- **Database & Storage:** Neon PostgreSQL (`@prisma/client` / `prisma`) + Vercel Blob (`@vercel/blob`)
+- **Authentication:** WebAuthn Passkeys (`@simplewebauthn/server` & `@simplewebauthn/browser`), RFC 6238 TOTP (`otplib`, AES-256-GCM encrypted at rest), single-use SHA-256 backup codes, and HMAC-SHA256 `pf_admin` sessions
+- **Content & UX:** `next-mdx-remote`, `mermaid` (lazy client island), `motion`, `cmdk`, `resend`, `@vercel/analytics`
+- **Testing:** Vitest (`npm test`)
+
+## Local Development
+
+1. Copy `.env.example` to `.env` and populate the required database, auth, and integration keys.
+2. Apply database migrations and seed initial content:
+   ```bash
+   npx prisma migrate deploy
+   npx prisma db seed
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+## Verification Gates
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm test
+npx tsc --noEmit
+npm run lint
+npm run build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

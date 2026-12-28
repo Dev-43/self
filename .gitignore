@@ -35,9 +35,12 @@ yarn-error.log*
 .env*.local
 !.env.example
 
-# local reference videos & superseded draft
+# local reference videos, superseded draft & local-only audit/agent context docs
 /References/
 /PORTFOLIO_BUILD.md
+/AUDIT_REPORT.md
+/CODEBASE_GUIDE.md
+totp-code/
 
 # vercel
 .vercel

@@ -3,7 +3,7 @@
 > **For any AI coding agent starting in a new session.** This file is the single source of truth for building the portfolio. Design lore and prose live in `portfolio_build (1).md` (`PORTFOLIO_BUILD.md` is an older draft—ignore it). Where this file differs from `portfolio_build (1).md`, **this file wins**.
 >
 > **How to start / resume in a fresh chat:**
-> 1. Read this file completely, then run `git log -n 10 --oneline` (if git is initialized) to see the last completed `T<id>` commit.
+> 1. Read this file completely, check local `AUDIT_REPORT.md` and `CODEBASE_GUIDE.md` (if present in the workspace root), then run `git log -n 10 --oneline` to see the last completed `T<id>` commit.
 > 2. If no commits exist yet, start at **T0.1**. Otherwise continue from the next uncompleted task.
 > 3. Follow §0 rules strictly, and stop at every 🛑 checkpoint.
 >
