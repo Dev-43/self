@@ -141,51 +141,51 @@ NEXT_PUBLIC_SITE_URL=
 
 ## 6. Tasks
 
-### Phase 0: Foundation
-- **T0.1 Scaffold.** `create-next-app` (TS, Tailwind, App Router, `src/`, ESLint). Add `.env.example`, `.gitignore` (includes `.env*.local`), Vitest config, `npm test` script. *Done:* the blank page builds.
-- **T0.2 Design tokens.** CSS variables in `globals.css` for dark (default) and light, using the exact hex values in spec §3. Tailwind theme reads the variables. `[data-view="recruiter"]` overrides. *Done:* a token preview passes AA contrast (check with a contrast tool).
-- **T0.3 Fonts.** `next/font/google`: Newsreader (500/600/700), Plus Jakarta Sans (400/500/600), JetBrains Mono (400/500), Caveat (500). Exposed as CSS variables.
-- **T0.4 Layout shell.** Floating **pill nav** (maazx style) with plain labels, theme toggle, Recruiter View toggle. Desktop **scroll-spy indicator lines** (Brittany style). Floating **social dock**. Top **tick-ruler scroll progress** (rauno style, hidden in Recruiter View). Skip-to-content link. Theme and view stored in `localStorage`, applied before paint with an inline script (no flash).
-- **T0.5 Prisma + Neon.** Schema from §5 (with `directUrl = env("DIRECT_URL")`), first migration, `src/lib/db.ts` singleton. Seed script `prisma/seed.ts` loads data from the resume (§7). *Done:* `npx prisma db seed` works.
-- **T0.6 Data access layer.** `src/lib/content.ts`: cached getters with tags. On a DB error, fall back to `src/data/seed.ts` (same data the seed uses). Unit-test the fallback.
-- 🛑 **Checkpoint A:** owner reviews the shell on mobile and desktop.
+### Phase 0: Foundation (✅ Completed)
+- [x] **T0.1 Scaffold.** `create-next-app` (TS, Tailwind, App Router, `src/`, ESLint). Add `.env.example`, `.gitignore` (includes `.env*.local`), Vitest config, `npm test` script. *Done:* the blank page builds.
+- [x] **T0.2 Design tokens.** CSS variables in `globals.css` for dark (default) and light, using the exact hex values in spec §3. Tailwind theme reads the variables. `[data-view="recruiter"]` overrides. *Done:* a token preview passes AA contrast (check with a contrast tool).
+- [x] **T0.3 Fonts.** `next/font/google`: Newsreader (500/600/700), Plus Jakarta Sans (400/500/600), JetBrains Mono (400/500), Caveat (500). Exposed as CSS variables.
+- [x] **T0.4 Layout shell.** Floating **pill nav** (maazx style) with plain labels, theme toggle, Recruiter View toggle. Desktop **scroll-spy indicator lines** (Brittany style). Floating **social dock**. Top **tick-ruler scroll progress** (rauno style, hidden in Recruiter View). Skip-to-content link. Theme and view stored in `localStorage`, applied before paint with an inline script (no flash).
+- [x] **T0.5 Prisma + Neon.** Schema from §5 (with `directUrl = env("DIRECT_URL")`), first migration, `src/lib/db.ts` singleton. Seed script `prisma/seed.ts` loads data from the resume (§7). *Done:* `npx prisma db seed` works.
+- [x] **T0.6 Data access layer.** `src/lib/content.ts`: cached getters with tags. On a DB error, fall back to `src/data/seed.ts` (same data the seed uses). Unit-test the fallback.
+- [x] 🛑 **Checkpoint A:** owner reviews the shell on mobile and desktop.
 
-### Phase 1: Hero
-- **T1.1 Static Status Window.** Name, class line, value line. Pills: 📍 Pune · live IST clock (client island, `Asia/Kolkata`) · Resume · open-to badge (maazx style). CTAs: See projects / Resume / Contact. Subtle diagonal ambient spotlight + static SVG HUD grid with `×` markers (Bruno-style, static, hidden on mobile).
-- **T1.2 Return-by-Checkpoint loop.** SVG + Motion state machine with 5 nodes: Plan → Tool Call → Failure ✗ (`--status-error`) → Rewind ↺ → Retry → Verified ✓ (gold glow, 2.5s hold, loop). Exposes a tiny event bus (`fail`, `rewind`, `verified`) for the Phase 10 Familiar to subscribe to later. Reduced motion or Recruiter View shows the static Verified diagram.
-- **T1.3 TL;DR card.** Visible only in Recruiter View: role, availability, flagships, top stack, resume button.
+### Phase 1: Hero (✅ Completed)
+- [x] **T1.1 Static Status Window.** Name, class line, value line. Pills: 📍 Pune · live IST clock (client island, `Asia/Kolkata`) · Resume · open-to badge (maazx style). CTAs: See projects / Resume / Contact. Subtle diagonal ambient spotlight + static SVG HUD grid with `×` markers (Bruno-style, static, hidden on mobile).
+- [x] **T1.2 Return-by-Checkpoint loop.** SVG + Motion state machine with 5 nodes: Plan → Tool Call → Failure ✗ (`--status-error`) → Rewind ↺ → Retry → Verified ✓ (gold glow, 2.5s hold, loop). Exposes a tiny event bus (`fail`, `rewind`, `verified`) for the Phase 10 Familiar to subscribe to later. Reduced motion or Recruiter View shows the static Verified diagram.
+- [x] **T1.3 TL;DR card.** Visible only in Recruiter View: role, availability, flagships, top stack, resume button.
 
-### Phase 2: Projects
-- **T2.1 Project card + status badge** components (badge legend tooltip, GitHub-icon fallback when a project has no thumbnail, Brittany-style sibling-card dim on hover).
-- **T2.2 The Initiative.** Flagship roster (owner-chosen in admin). SVG web-lines between cards (Motion `pathLength`, drawn on scroll). Gold border beam on hover or focus only. Hidden in Recruiter View.
-- **T2.3 Dossier `/projects/[slug]`.** `generateStaticParams` + ISR. Sections in order: Mission, Threat, Approach, Architecture (Mermaid, dynamic import), Suit upgrades, Outcome (metric + demo video), Stack, Links, What's next. Markdown rendered server-side with raw HTML disabled.
-- **T2.4 Agent trace replay.** Reuses the T1.2 node renderer and plays a per-project `trace` JSON (steps: plan, tool, fail, rewind, verified). Optional per project.
-- **T2.5 Training Grounds.** One grid with segmented tabs (All / Agents / Full-stack / Security / Hackathon), year and status filters, instant search, sort (strength / newest). The filter logic lives in `src/lib/filter.ts` **with unit tests**.
-- **T2.6 Per-project OG image** via `next/og`.
+### Phase 2: Projects (✅ Completed)
+- [x] **T2.1 Project card + status badge** components (badge legend tooltip, GitHub-icon fallback when a project has no thumbnail, Brittany-style sibling-card dim on hover).
+- [x] **T2.2 The Initiative.** Flagship roster (owner-chosen in admin). SVG web-lines between cards (Motion `pathLength`, drawn on scroll). Gold border beam on hover or focus only. Hidden in Recruiter View.
+- [x] **T2.3 Dossier `/projects/[slug]`.** `generateStaticParams` + ISR. Sections in order: Mission, Threat, Approach, Architecture (Mermaid, dynamic import), Suit upgrades, Outcome (metric + demo video), Stack, Links, What's next. Markdown rendered server-side with raw HTML disabled.
+- [x] **T2.4 Agent trace replay.** Reuses the T1.2 node renderer and plays a per-project `trace` JSON (steps: plan, tool, fail, rewind, verified). Optional per project.
+- [x] **T2.5 Training Grounds.** One grid with segmented tabs (All / Agents / Full-stack / Security / Hackathon), year and status filters, instant search, sort (strength / newest). The filter logic lives in `src/lib/filter.ts` **with unit tests**.
+- [x] **T2.6 Per-project OG image** via `next/og`.
 
-### Phase 3: Signal (GitHub)
-- **T3.1 `src/lib/github.ts`.** One GraphQL query: `contributionsCollection.contributionCalendar` + `repositories(first:100, ownerAffiliations:OWNER, privacy:PUBLIC, orderBy:{field:PUSHED_AT})`. A pure `parse()` function **with unit tests** (fixture JSON).
-- **T3.2 `/api/cron/github-sync`.** Requires `Authorization: Bearer ${CRON_SECRET}`. Upserts `GithubRepo` (keeps `hidden` and `promotedProjectId`), upserts `GithubSnapshot`, inserts `SyncLog`, then `revalidateTag('github')`. `vercel.json` cron: `30 21 * * *` (03:00 IST).
-- **T3.3 Signal bento (maazx style).** Contribution **mesh** (SVG nodes, HUD colours, hover tooltip with date and count), totals and streak tile, **New repos** tile (top 4 by push, NEW badge if created < 30 days ago), **Flagged** tile = repos promoted to projects, LinkedIn/email tiles.
-- **T3.4 Fallback.** If the snapshot is missing or older than 7 days, show the last data with a muted "synced <date>" label. **Never show an error tile.**
+### Phase 3: Signal (GitHub) (✅ Completed)
+- [x] **T3.1 `src/lib/github.ts`.** One GraphQL query: `contributionsCollection.contributionCalendar` + `repositories(first:100, ownerAffiliations:OWNER, privacy:PUBLIC, orderBy:{field:PUSHED_AT})`. A pure `parse()` function **with unit tests** (fixture JSON).
+- [x] **T3.2 `/api/cron/github-sync`.** Requires `Authorization: Bearer ${CRON_SECRET}`. Upserts `GithubRepo` (keeps `hidden` and `promotedProjectId`), upserts `GithubSnapshot`, inserts `SyncLog`, then `revalidateTag('github')`. `vercel.json` cron: `30 21 * * *` (03:00 IST).
+- [x] **T3.3 Signal bento (maazx style).** Contribution **mesh** (SVG nodes, HUD colours, hover tooltip with date and count), totals and streak tile, **New repos** tile (top 4 by push, NEW badge if created < 30 days ago), **Flagged** tile = repos promoted to projects, LinkedIn/email tiles.
+- [x] **T3.4 Fallback.** If the snapshot is missing or older than 7 days, show the last data with a muted "synced <date>" label. **Never show an error tile.**
 
-### Phase 4: Story sections
-- **T4.1 Bounty Board.** Poster cards / vertical timeline (maazx style): event, organiser, result, crew, proof link.
-- **T4.2 Arcs timeline.** 2024 → now, merging timeline items, projects and hackathons. A "Show everything" toggle draws a scroll-linked web-line.
-- **T4.3 Skills.** Grouped. Each skill links to the projects that prove it. No bars or percentages.
-- **T4.4 How I Think + Currently Building + `/uses`.** Hairline-divided log rows for `How I Think` (leerob style).
+### Phase 4: Story sections (✅ Completed)
+- [x] **T4.1 Bounty Board.** Poster cards / vertical timeline (maazx style): event, organiser, result, crew, proof link.
+- [x] **T4.2 Arcs timeline.** 2024 → now, merging timeline items, projects and hackathons. A "Show everything" toggle draws a scroll-linked web-line.
+- [x] **T4.3 Skills.** Grouped. Each skill links to the projects that prove it. No bars or percentages.
+- [x] **T4.4 How I Think + Currently Building + `/uses`.** Hairline-divided log rows for `How I Think` (leerob style).
 
-### Phase 5: Admin (owner only)
-- **T5.1 Port auth from `D:\DSA-Tracker\lib\auth\*`.** Port `session.ts`, `crypto.ts`, `totp.ts`, `webauthn.ts`, `backup-codes.ts` and the `middleware.ts` HMAC check. Adapt to a single `AdminUser`: rename the cookie to `pf_admin`, set the RP name to "Devesh Portfolio Admin", set TOTP issuer, drop member/request-access logic, and support multiple passkeys (`passkeys[]`, e.g. laptop + phone). **Audit & upgrade fixes while porting:**
+### Phase 5: Admin (owner only) (✅ Completed)
+- [x] **T5.1 Port auth from `D:\DSA-Tracker\lib\auth\*`.** Port `session.ts`, `crypto.ts`, `totp.ts`, `webauthn.ts`, `backup-codes.ts` and the `middleware.ts` HMAC check. Adapt to a single `AdminUser`: rename the cookie to `pf_admin`, set the RP name to "Devesh Portfolio Admin", set TOTP issuer, drop member/request-access logic, and support multiple passkeys (`passkeys[]`, e.g. laptop + phone). **Audit & upgrade fixes while porting:**
   - Use `crypto.timingSafeEqual` for the HMAC comparison in `verifySession` (DSA-Tracker used `!==`).
   - Use `await cookies()` (required in Next.js 15+).
   - Set `userVerification: "required"` on WebAuthn options for single-factor passkey login, and update SimpleWebAuthn calls if installing v10+ (`userID` as `Uint8Array`, `credential` object).
   - Store WebAuthn challenges in a short-lived (5 min) HMAC-signed `httpOnly` cookie or DB row and clear on first use (no replay).
   - Put all admin API routes under `/admin/api/*` (or use Server Actions in `/admin`) so the cookie can safely stay `httpOnly`, `secure`, `sameSite=strict`, `path=/admin`.
-- **T5.2 One-time setup** at `/admin/setup/[token]`. Valid only if the token equals `ADMIN_SETUP_TOKEN` **and** `setupCompletedAt` is null. Flow: register passkey → scan TOTP QR → confirm a code → show 8 backup codes once → mark setup complete (the route returns 404 after that).
-- **T5.3 Login** at `/admin/login`. Passkey (primary) **or** username + TOTP **or** backup code. Rate limit 5 attempts per 15 min per IP + account lockout. Each TOTP step is accepted only once (store the last used step). Generic error messages.
-- **T5.4 Guard.** Middleware protects `/admin/**` (except login and setup). **Every** server action and admin API route also calls `requireAdmin()`, plus a CSRF/Origin check on mutations.
-- **T5.5 Admin screens** (plain, fast UI, no lore):
+- [x] **T5.2 One-time setup** at `/admin/setup/[token]`. Valid only if the token equals `ADMIN_SETUP_TOKEN` **and** `setupCompletedAt` is null. Flow: register passkey → scan TOTP QR → confirm a code → show 8 backup codes once → mark setup complete (the route returns 404 after that).
+- [x] **T5.3 Login** at `/admin/login`. Passkey (primary) **or** username + TOTP **or** backup code. Rate limit 5 attempts per 15 min per IP + account lockout. Each TOTP step is accepted only once (store the last used step). Generic error messages.
+- [x] **T5.4 Guard.** Middleware protects `/admin/**` (except login and setup). **Every** server action and admin API route also calls `requireAdmin()`, plus a CSRF/Origin check on mutations.
+- [x] **T5.5 Admin screens** (plain, fast UI, no lore):
   - Dashboard: last sync, unread messages, quick links
   - **Repo inbox:** list `GithubRepo` with Promote (pre-fills a Project) / Hide
   - **Projects:** CRUD, tier, status, drag-to-reorder `sortWeight`, Markdown editor + preview, image upload, published toggle, trace JSON
@@ -193,40 +193,41 @@ NEXT_PUBLIC_SITE_URL=
   - Settings: hero lines, open-to, now building/learning, socials, **resume PDF upload** (Vercel Blob, PDF type and ≤ 5 MB checked server-side)
   - **Inbox:** messages with read/replied/delete and a "Reply by email" mailto link
   - Every save validates with zod, then calls `revalidateTag`.
-- 🛑 **Checkpoint B:** run `run-security-scanner` + `determine-threat-model` on auth and admin. The owner tests enrolment on the laptop and TOTP on the phone.
+- [x] 🛑 **Checkpoint B:** run `run-security-scanner` + `determine-threat-model` on auth and admin. The owner tests enrolment on the laptop and TOTP on the phone.
 
-### Phase 6: Contact
-- **T6.1 Terminal-style form UI** (`> name`, `> email`, `> message`) with a hidden **honeypot** field and success and error states (aria-live).
-- **T6.2 `/api/contact`.** zod validation (length limits), honeypot check, **rate limit 3 per 10 min per IP** (DB-backed, IP stored as a salted hash), then save the `Message` **first**, then `Promise.allSettled([telegram, resend])` and record delivery status. Telegram: `sendMessage` with plain text (escaped). Email: Resend to `CONTACT_TO_EMAIL` with `reply_to` set to the visitor. Return success if the DB save worked.
-- **T6.3** Optional `wa.me` link if the owner approves showing the phone number.
+### Phase 6: Contact (✅ Completed)
+- [x] **T6.1 Terminal-style form UI** (`> name`, `> email`, `> message`) with a hidden **honeypot** field and success and error states (aria-live).
+- [x] **T6.2 `/api/contact`.** zod validation (length limits), honeypot check, **rate limit 3 per 10 min per IP** (DB-backed, IP stored as a salted hash), then save the `Message` **first**, then `Promise.allSettled([telegram, resend])` and record delivery status. Telegram: `sendMessage` with plain text (escaped). Email: Resend to `CONTACT_TO_EMAIL` with `reply_to` set to the visitor. Return success if the DB save worked.
+- [x] **T6.3** Optional `wa.me` link if the owner approves showing the phone number. *(Owner decision: skipped to keep phone number private.)*
 
-### Phase 7: Delight
-- **T7.1 ⌘K palette** (`cmdk`): jump to sections and projects, copy email, toggle theme and view, open resume.
-- **T7.2 Copy email** button with a "Copied" state. Resume shows "updated <date>".
-- **T7.3 Achievement toasts.** Lore mode only, off under reduced motion, at most 3 per session, stored in localStorage.
-- **T7.4 Cursor spotlight** (Brittany style) on desktop, hidden in Recruiter View.
+### Phase 7: Delight (✅ Completed)
+- [x] **T7.1 ⌘K palette** (`cmdk`): jump to sections and projects, copy email, toggle theme and view, open resume.
+- [x] **T7.2 Copy email** button with a "Copied" state. Resume shows "updated <date>".
+- [x] **T7.3 Achievement toasts.** Lore mode only, off under reduced motion, at most 3 per session, stored in localStorage.
+- [x] **T7.4 Cursor spotlight** (Brittany style) on desktop, hidden in Recruiter View.
 
-### Phase 8: Polish
-- **T8.1 SEO:** metadata, OG image, `sitemap.ts`, `robots.ts` (disallow `/admin`), favicon from the crest `[BLANK: crest]`, JSON-LD `Person`.
-- **T8.2** `@vercel/analytics` + custom events (project click, resume download, contact sent).
-- **T8.3 Accessibility audit:** keyboard path through every section, focus rings, AA contrast in both themes and in Recruiter View.
-- **T8.4 Performance:** Lighthouse mobile ≥ 90, CLS = 0, JS budget checked, images via `next/image`.
-- **T8.5 Security headers:** CSP, `X-Frame-Options: DENY`, Referrer-Policy, Permissions-Policy.
-- 🛑 **Checkpoint C:** browser check at 390px and 1440px in both themes and in Recruiter View.
+### Phase 8: Polish (✅ Completed)
+- [x] **T8.1 SEO:** metadata, OG image, `sitemap.ts`, `robots.ts` (disallow `/admin`), favicon from the crest `[BLANK: crest]`, JSON-LD `Person`.
+- [x] **T8.2** `@vercel/analytics` + custom events (project click, resume download, contact sent).
+- [x] **T8.3 Accessibility audit:** keyboard path through every section, focus rings, AA contrast in both themes and in Recruiter View.
+- [x] **T8.4 Performance:** Lighthouse mobile ≥ 90, CLS = 0, JS budget checked, images via `next/image`.
+- [x] **T8.5 Security headers:** CSP, `X-Frame-Options: DENY`, Referrer-Policy, Permissions-Policy.
+- [x] 🛑 **Checkpoint C:** browser check at 390px and 1440px in both themes and in Recruiter View.
 
 ### Phase 9: Ship (Full Portfolio Live)
-- **T9.1** Push to GitHub, import into Vercel, set env vars, run the migration against prod, run the seed once.
-- **T9.2** Owner opens `/admin/setup/<token>` on the prod domain (the passkey is tied to the domain, so **re-enrol after a domain change**).
-- **T9.3** Domain + DNS + canonical redirect, then Search Console sitemap.
-- **T9.4** Trigger the cron manually once and confirm the Signal section fills in.
+- [ ] **T9.1** Push to GitHub, import into Vercel, set env vars, run the migration against prod, run the seed once.
+- [ ] **T9.2** Owner opens `/admin/setup/<token>` on the prod domain (the passkey is tied to the domain, so **re-enrol after a domain change**).
+- [ ] **T9.3** Domain + DNS + canonical redirect, then Search Console sitemap.
+- [ ] **T9.4** Trigger the cron manually once and confirm the Signal section fills in.
 
 ### Phase 10 (Final Milestone): Site-Wide 3D Cat Familiar (`mcp-for-blender`)
 > Built **last** because 3D modeling, rigging, and site-wide interaction take the most effort—the live portfolio ships cleanly in Phase 9 first.
+> **Owner decision:** Build an **original custom cat in Blender** (no third-party downloaded assets) for full creative freedom and visual cohesion with the HUD. Keep Blender checks lightweight (**EEVEE viewport only, no Cycles**) for the owner's ~8 GB RAM / integrated GPU laptop.
 
-- **T10.1 Blender MCP setup & cat references.** Owner adds cat reference images to `References/cat/`. Configure `mcp-for-blender` (`https://github.com/ahujasid/mcp-for-blender`): `uvx mcp-for-blender setup` + enable **Interface: MCP for Blender** add-on in Blender (port `9876`).
-- **T10.2 Model, rig & animate in Blender.** Using `mcp-for-blender` + `blender-modeling` + `blender-animation` skills, build an original low-poly cat matching `References/cat/` (stylized toon/flat-shaded material matching our navy/gold/blue HUD palette). Export Draco/meshopt `.glb` (**< 300 KB**) + static WebP fallback sprites (`idle`, `sleep`). Required animation clips: `idle`, `look`, `trot`, `flinch`, `rewind-spin`, `happy-hop`, `curious-peek`, `purr-wiggle`, `swat`, `sleep`.
-- **T10.3 Site-wide Familiar host.** Mount a single persistent, lazy-loaded R3F overlay (`dynamic(..., { ssr: false })`, initialized on `requestIdleCallback` after first paint) across **all public routes** (`/`, `/projects/[slug]`, `/uses`). Canvas uses `pointer-events: none` with an interactive hit-box only over the cat so it never blocks page clicks. Add a subtle "Call / Hide cat" toggle in the nav/dock (persisted in `localStorage`). Completely unmounted in Recruiter View and `/admin`.
-- **T10.4 Cat persona & section-aware behaviours.** Driven by a tiny shared `FamiliarProvider` context (active section via IntersectionObserver, scroll velocity, hovered project, hero loop events):
+- [ ] **T10.1 Blender MCP setup & cat references.** Owner installs Blender 3.0+ (4.x LTS preferred) and `uv` (`winget install --id=astral-sh.uv -e`), adds 2–4 cat reference images to `References/cat/` (front, side, color/style vibe), then configures `mcp-for-blender` (`https://github.com/ahujasid/mcp-for-blender`): `uvx mcp-for-blender setup` + enable **Interface: MCP for Blender** add-on in Blender (port `9876`).
+- [ ] **T10.2 Model, rig & animate in Blender.** Using `mcp-for-blender` + `blender-modeling` + `blender-animation` skills, build an original low-poly cat matching `References/cat/` (stylized toon/flat-shaded material matching our navy/gold/blue HUD palette). **Two-pass rule:** finalize and get owner approval on the static mesh + proportions first, *then* rig and animate. Export Draco/meshopt `.glb` (**< 300 KB**) + static WebP fallback sprites (`idle`, `sleep`). Required animation clips: `idle`, `look`, `trot`, `flinch`, `rewind-spin`, `happy-hop`, `curious-peek`, `purr-wiggle`, `swat`, `sleep`.
+- [ ] **T10.3 Site-wide Familiar host.** Mount a single persistent, lazy-loaded R3F overlay (`dynamic(..., { ssr: false })`, initialized on `requestIdleCallback` after first paint) across **all public routes** (`/`, `/projects/[slug]`, `/uses`). Canvas uses `pointer-events: none` with an interactive hit-box only over the cat so it never blocks page clicks. Add a subtle "Call / Hide cat" toggle in the nav/dock (persisted in `localStorage`). Completely unmounted in Recruiter View and `/admin`.
+- [ ] **T10.4 Cat persona & section-aware behaviours.** Driven by a tiny shared `FamiliarProvider` context (active section via IntersectionObserver, scroll velocity, hovered project, hero loop events):
   - **Hero:** perches near the Status Window; head/eyes track pointer; reacts to the Return-by-Checkpoint loop (`flinch` on `Failure ✗`, `rewind-spin` on `Rewind ↺`, `happy-hop` on `Verified ✓`).
   - **Scrolling:** trots/shifts along the viewport edge between sections; ears flatten briefly during fast scrolling.
   - **Initiative / Dossiers:** `curious-peek` toward hovered flagship cards; on dossiers, perches near the architecture/trace replay with short context quips.
@@ -234,8 +235,8 @@ NEXT_PUBLIC_SITE_URL=
   - **Contact:** sits beside the terminal form (`"he actually replies on Telegram"`), perks up on successful send.
   - **Footer (Josh Comeau inspired):** curls up and naps (`Zzz`) at the bottom of the page.
   - **Direct interaction (real cat attitude):** click/pet → `purr-wiggle` + Bruno-style tiny speech bubble (rotating persona lines: *"I'm Ctrl. Don't tell Devesh I broke prod."*, *"Press ⌘K, human."*, *"No treats, only checkpoints."*). Double-click/poke → playful `swat` + annoyed tail flick. 30s idle → curls up to `sleep`.
-- **T10.5 Performance & capability gate.** `frameloop="demand"`, pauses when tab is hidden, falls back to the static WebP sprite when `prefers-reduced-motion`, Recruiter View, `saveData`, no WebGL, or low-power mobile (`hardwareConcurrency ≤ 4`). Re-run Lighthouse to verify mobile ≥ 90 and hero LCP is unaffected.
-- 🛑 **Checkpoint D:** Owner reviews the site-wide cat familiar across desktop and mobile before final deploy.
+- [ ] **T10.5 Performance & capability gate.** `frameloop="demand"`, pauses when tab is hidden, falls back to the static WebP sprite when `prefers-reduced-motion`, Recruiter View, `saveData`, no WebGL, or low-power mobile (`hardwareConcurrency ≤ 4`). Re-run Lighthouse to verify mobile ≥ 90 and hero LCP is unaffected.
+- [ ] 🛑 **Checkpoint D:** Owner reviews the site-wide cat familiar across desktop and mobile before final deploy.
 
 **MVP order:** T0 → T1.1–T1.2 → T2.1–T2.3 → T5 → T6 → T8.1 → T9. Then T3, T2.4–T2.6, T4, T7, T8, and finally **T10 (Cat Familiar)**.
 
